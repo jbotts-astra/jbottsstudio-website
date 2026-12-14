@@ -1,0 +1,65 @@
+---
+import Layout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import { title, art, url, historyPath } from "../../../site";
+const rooms = [
+  [
+    "mine",
+    "Mine",
+    "Tap or drag to break boulders. Hire workers and send drones to keep the ore coming.",
+  ],
+  [
+    "crusher",
+    "Crusher",
+    "Watch the pieces tumble into the rollers. Upgrade your machinery to keep up with the crew.",
+  ],
+  [
+    "hub",
+    "Operations Hub",
+    "Check work orders, visit the Ore Market and claim daily rewards between shifts.",
+  ],
+];
+---
+
+<Layout title={title}>
+  <Hero detail />
+  <section class="wrap pad">
+    <p class="kicker">Gameplay · Closed beta</p>
+    <h2>Inside the mine</h2>
+    <div class="gallery">
+      {rooms.map(([img, name, copy]) => (
+        <div>
+          <button aria-label={"Enlarge " + name}>
+            <img src={art(img)} alt={name + " gameplay"} />
+          </button>
+          <h3>{name}</h3>
+          <p>{copy}</p>
+        </div>
+      ))}
+    </div>
+    <dialog>
+      <button aria-label="Close screenshot">×</button>
+      <img alt="" />
+    </dialog>
+    <div class="links">
+      <a href={url(historyPath)}>Development history →</a>
+      <a href={url("support/")}>Game support →</a>
+      <a href={url("privacy/")}>Privacy →</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  const dialog = document.querySelector("dialog")!;
+  document.querySelectorAll<HTMLButtonElement>(".gallery button").forEach(
+    (button) =>
+      (button.onclick = () => {
+        const image = button.querySelector("img")!;
+        Object.assign(dialog.querySelector("img")!, {
+          src: image.src,
+          alt: image.alt,
+        });
+        dialog.showModal();
+      }),
+  );
+  dialog.onclick = () => dialog.close();
+</script>

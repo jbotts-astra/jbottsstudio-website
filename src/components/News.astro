@@ -1,0 +1,35 @@
+---
+import { url, art, notes, stamp, historyPath, label } from "../site";
+const { all = false } = Astro.props;
+const list = all ? notes : notes.slice(0, 3);
+const stones = [
+  "diamond",
+  "gold",
+  "iron",
+  "coal",
+  "copper",
+  "diamond",
+  "emerald",
+  "voidstone",
+];
+---
+
+<div class="cards">
+  {list.map((n) => (
+    <a class="card" href={url(historyPath + n.slug + "/")}>
+      <div class="cover">
+        <img loading="lazy" src={art(stones[n.order % 8])} alt="" />
+        <span>{n.versions.length === 1 ? "v" + n.versions[0] : label(n)}</span>
+      </div>
+      <div class="copy">
+        <div class="meta">
+          <b>Tap Them Rocks!</b> {stamp(n)}
+        </div>
+        <h3>{n.title}</h3>
+        <small>
+          {label(n)} <span>↗</span>
+        </small>
+      </div>
+    </a>
+  ))}
+</div>

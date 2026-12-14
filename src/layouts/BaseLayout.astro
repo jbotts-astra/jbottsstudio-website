@@ -1,11 +1,19 @@
 ---
-import '../styles/global.css';
-
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
+import "../styles/global.css";
+import { url, art, channel, game, historyPath } from "../site";
+const {
+  title,
+  description = "JBottsStudio, independent games from Maine. Explore Tap Them Rocks! Mine & Smelt! and follow its development on Android.",
+} = Astro.props;
+const nav = [
+  ["Home", ""],
+  ["Games", "games/"],
+  ["News", "news/"],
+  ["About", "about/"],
+  ["Support", "support/"],
+  ["Contact", "contact/"],
+];
+const current = Astro.url.pathname.replace(url(), "").split("/")[0];
 ---
 
 <!doctype html>
@@ -13,9 +21,93 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{title ? title+' — JBottsStudio' : 'JBottsStudio — Independent Games'}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090a" />
+    <meta property="og:image" content={new URL(art("wordmark"), Astro.site)} />
+    <link rel="icon" href={art("studio")} />
   </head>
   <body>
-    <slot />
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" aria-label="JBottsStudio home" href={url()}>
+          <img src={art("studio")} alt="JBottsStudio" />
+        </a>
+        <nav id="nav">
+          {nav.map(([name, path]) => (
+            <a
+              href={url(path)}
+              aria-current={current === path.split("/")[0] ? "page" : undefined}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <a class="yt" href={channel} aria-label="JBottsStudio on YouTube">
+          <svg width="25" viewBox="0 0 24 18" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M3 1Q12 0 21 1Q24 1 24 9T21 17Q12 18 3 17Q0 17 0 9T3 1M10 5V13L17 9Z"
+            />
+          </svg>
+        </a>
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Menu"
+        >
+          <i></i>
+          <i></i>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="links">
+          <a href={url()}>
+            <img src={art("studio")} width="84" alt="JBottsStudio home" />
+          </a>
+          <a href={url(game)}>Tap Them Rocks!</a>
+          <a href={url(historyPath)}>Patch notes</a>
+          <a href={url("support/")}>Support</a>
+          <a href={url("contact/")}>Contact</a>
+          <a href={url("privacy/")}>Privacy</a>
+          <a href={channel}>YouTube ↗</a>
+        </div>
+        <div class="credit">
+          © {new Date().getFullYear()} JBottsStudio <span>Maine, USA</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector("#menu")!;
+      function toggle(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        document.querySelector("#nav")!.classList.toggle("open", open);
+      }
+      menu.addEventListener("click", () =>
+        toggle(menu.getAttribute("aria-expanded") !== "true"),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu.getAttribute("aria-expanded") === "true"
+        ) {
+          toggle(false);
+          (menu as HTMLElement).focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest("header")) toggle(false);
+      });
+    </script>
   </body>
 </html>

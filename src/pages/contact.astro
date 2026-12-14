@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import { url, channel, trailer } from "../site";
+---
+
+<Layout title="Contact">
+  <section class="wrap pad article">
+    <p class="kicker">JBottsStudio</p>
+    <h1>Get in touch</h1>
+    <h3>Got an idea for the mine?</h3>
+    <p>
+      Leave a public comment on the Tap Them Rocks! trailer. Tell us what you’d
+      like to see next. Keep account details and personal information out of
+      comments.
+    </p>
+    <a class="button" href={trailer}>
+      Open trailer ↗
+    </a>
+    <h3>Studio inquiries</h3>
+    <p>Visit the studio channel for announcements and contact options.</p>
+    <a class="textlink" href={channel}>
+      JBottsStudio on YouTube ↗
+    </a>
+    <h3>Having trouble playing?</h3>
+    <a class="textlink" href={url("support/")}>
+      Game support →
+    </a>
+  </section>
+</Layout>

@@ -1,0 +1,49 @@
+---
+import Layout from "../../../../layouts/BaseLayout.astro";
+import { notes, url, historyPath, game, stamp, label } from "../../../../site";
+---
+
+<Layout title="Tap Them Rocks! patch notes">
+  <section class="wrap article pad">
+    <a class="kicker" href={url(game)}>
+      ← Tap Them Rocks!
+    </a>
+    <h1>Patch notes</h1>
+    <p>
+      Follow the game from the first Orebound prototype through Android testing.
+      Development dates refer to code changes. Closed beta dates mark tester
+      rollouts.
+    </p>
+    <div class="filters">
+      {["All updates", "Closed beta", "Development"].map((s, i) => (
+        <button aria-pressed={i === 0}>{s}</button>
+      ))}
+    </div>
+    {notes.map((n) => (
+      <a
+        class="entry"
+        data-type={label(n)}
+        href={url(historyPath + n.slug + "/")}
+      >
+        <div class="meta">
+          <b>{label(n)}</b> {stamp(n)}{" "}
+          {n.versions.length === 1 && " · v" + n.versions[0]}
+        </div>
+        <h3>{n.title} →</h3>
+      </a>
+    ))}
+  </section>
+</Layout>
+<script>
+  const buttons = document.querySelectorAll(".filters button");
+  buttons.forEach((btn, i) =>
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document
+        .querySelectorAll<HTMLElement>(".entry")
+        .forEach(
+          (a) => (a.hidden = i !== 0 && a.dataset.type !== btn.textContent),
+        );
+    }),
+  );
+</script>
