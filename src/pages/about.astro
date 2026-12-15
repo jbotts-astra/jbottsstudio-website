@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import { art, url, historyPath } from "../site";
+---
+
+<Layout title="About">
+  <section class="wrap pad split">
+    <div>
+      <p class="kicker">About JBottsStudio</p>
+      <h1>It started with two sketches.</h1>
+      <p>
+        We wanted to know one thing. Would breaking a rock on a phone feel good
+        enough to make you want to break another?
+      </p>
+      <p>
+        That idea became Tap Them Rocks! Mine &amp; Smelt!, the first game from
+        JBottsStudio, an independent studio in Maine.
+      </p>
+      <p>
+        Our Android testers have given us feedback on everything from the size
+        of the controls to the pace of the first mine. You can follow those
+        changes from the earliest prototype.
+      </p>
+      <a class="textlink" href={url(historyPath)}>
+        Read the development history →
+      </a>
+    </div>
+    <img class="studio" src={art("studio")} alt="JBottsStudio" />
+  </section>
+</Layout>

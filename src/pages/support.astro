@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import { url, historyPath } from "../site";
+const faq = [
+  [
+    "Can I download the game yet?",
+    "Tap Them Rocks! is in closed testing on Android. The public Google Play release date has yet to be announced.",
+  ],
+  [
+    "How do I improve performance?",
+    "Open Settings and turn on Optimizer. It reduces resolution, particles and background effects. Your mining speed and payouts stay the same.",
+  ],
+  [
+    "How long does offline mining last?",
+    "The current beta earns up to 90 minutes of offline income. You can choose to watch a rewarded ad to double the payout.",
+  ],
+  [
+    "Why does my upgrade say MAXED?",
+    "Rock Regen and Furnace Heat have speed limits. From Build 34 onward, the game stops purchases once an upgrade can no longer improve speed.",
+  ],
+  [
+    "Will reinstalling keep my progress?",
+    "Game progress is stored locally. Clearing app data or uninstalling can erase it. Keep the original installation while troubleshooting.",
+  ],
+  [
+    "How do I report a beta issue?",
+    "Use your closed-test feedback channel. Include your phone model, Android version, game build, the room and what you tapped before the issue. Remove private information from screenshots.",
+  ],
+];
+---
+
+<Layout title="Game support">
+  <section class="wrap pad article">
+    <p class="kicker">Tap Them Rocks! · Android</p>
+    <h1>Game support</h1>
+    {faq.map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
+    <div class="links">
+      <a href={url(historyPath)}>Check recent fixes →</a>
+      <a href={url("contact/")}>Contact →</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,229 @@
+---
+import { art } from "../site";
+const sparks = Array.from({ length: 104 }, (_, i) => ({
+  x: Math.sin(i * 735) * 49 + 50,
+  y: (i * 43.7) % 100,
+  r: 1 + (i % 6) * 0.38,
+}));
+---
+
+<div class="scene" aria-hidden="true">
+  <div class="cavern"></div>
+  <div class="strike">
+    {["coal", "coal", "iron", "gold", "coal", "copper", "coal"].map(
+      (rock, i) => (
+        <img class={"boulder r" + i} src={art(rock)} alt="" />
+      ),
+    )}
+    <svg class="pick" viewBox="0 0 800 660">
+      <defs>
+        <linearGradient id="steel" x2=".35" y2="1">
+          <stop stop-color="#fff6ce" />
+          <stop offset=".28" stop-color="#b1b8c3" />
+          <stop offset=".32" stop-color="#687085" />
+          <stop offset=".68" stop-color="#30303d" />
+          <stop offset="1" stop-color="#ffa53f" />
+        </linearGradient>
+        <linearGradient id="oak" x2="0" y2="1">
+          <stop stop-color="#f9ad53" />
+          <stop offset=".23" stop-color="#aa5120" />
+          <stop offset=".8" stop-color="#552111" />
+          <stop offset="1" stop-color="#fe7c17" />
+        </linearGradient>
+        <linearGradient id="brass" x2="0" y2="1">
+          <stop stop-color="#fff8ac" />
+          <stop offset=".3" stop-color="#ffba1a" />
+          <stop offset=".58" stop-color="#c46006" />
+          <stop offset=".88" stop-color="#702307" />
+          <stop offset="1" stop-color="#ffae07" />
+        </linearGradient>
+      </defs>
+      <g
+        transform="translate(392 170) rotate(33)"
+        stroke="#1e1011"
+        stroke-linejoin="round"
+        stroke-width="5"
+      >
+        <path
+          d="M-76-24H410L435-30L448-23V24L430 31L409 25H-76Z"
+          fill="url(#oak)"
+        />
+        <path
+          d="M40-13L198-16L69-8L150-6L49-3M120 10L239 6L207 12"
+          fill="#5b2513"
+          stroke="none"
+        />
+        {Array.from({ length: 7 }, (_, i) => (
+          <path
+            transform={"translate(" + (230 + i * 26) + " 0)"}
+            d="M-5-27L24-28L36 25L7 29Z"
+            fill="url(#steel)"
+            stroke-width="3"
+          />
+        ))}
+        <path d="M408-31H442V30H408ZM61-31H93V31H61Z" fill="url(#brass)" />
+        <path
+          d="M76-233Q-24-170-43-39L-47 41Q-34 176 84 260Q15 155 26 42L29-41Q19-145 76-233Z"
+          fill="url(#steel)"
+        />
+        <path
+          d="M76-233Q-6-115-10-49L-11 54Q-5 170 84 260Q15 148 26 42L29-41Q19-145 76-233"
+          stroke="none"
+          fill="#272330"
+        />
+        <path
+          d="M-41 54Q-23 185 84 260Q-12 176-28 54M-42-29Q-25-166 76-233Q-12-155-29-29"
+          fill="#fff0c3"
+          stroke="none"
+        />
+        <path d="M-57-51H48L60-39V39L45 54H-57Z" fill="url(#brass)" />
+        <path d="M-36-49H29V52H-36Z" fill="url(#steel)" />
+        <path d="M-17-14H8L16 1L7 15H-16L-24 0Z" fill="url(#brass)" />
+      </g>
+    </svg>
+    <div class="flare"></div>
+    {sparks.map(({ x, y, r }, i) => (
+      <i
+        style={`left:${x}%;top:${y}%;width:${r}px;transform:rotate(${x * 1.65 - 75}deg);animation-delay:-${i * 0.37}s`}
+      ></i>
+    ))}
+  </div>
+</div>
+<style>
+  .scene,
+  .cavern,
+  .strike,
+  .boulder,
+  .pick,
+  .flare,
+  i {
+    position: absolute;
+    pointer-events: none;
+  }
+  .scene,
+  .cavern {
+    inset: 0;
+  }
+  .scene {
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse at 73% 71%,
+        #f88a13 0,
+        #8c3108 17%,
+        #2e1711 38%,
+        transparent 65%
+      ),
+      #0c0b0e;
+  }
+  .cavern {
+    background:
+      linear-gradient(90deg, #0d0c10 2%, transparent 65%),
+      repeating-conic-gradient(
+        from 5deg at 73% 71%,
+        #ffbe4414 0deg,
+        transparent 3deg,
+        transparent 14deg
+      );
+    mask-image: linear-gradient(black, transparent 96%);
+  }
+  .strike {
+    width: 60%;
+    aspect-ratio: 800/660;
+    left: 43%;
+    bottom: -1%;
+  }
+  .boulder {
+    width: 65%;
+    filter: drop-shadow(0 -3px 1px #ff9d40);
+  }
+  .r0 {
+    left: 9%;
+    bottom: -13%;
+    width: 94%;
+    filter: brightness(0.54);
+  }
+  .r1 {
+    right: -30%;
+    bottom: 1%;
+    transform: rotate(-24deg);
+    filter: brightness(0.5) sepia(0.6);
+  }
+  .r2 {
+    left: 44%;
+    bottom: -7%;
+    transform: rotate(-10deg);
+  }
+  .r3 {
+    left: 4%;
+    bottom: -8%;
+    width: 77%;
+    transform: rotate(3deg);
+  }
+  .r4 {
+    left: -10%;
+    bottom: -19%;
+    transform: rotate(19deg);
+  }
+  .r5 {
+    left: 58%;
+    bottom: -17%;
+    transform: rotate(-20deg);
+  }
+  .r6 {
+    left: 29%;
+    bottom: -31%;
+    width: 88%;
+    filter: brightness(0.5);
+  }
+  .pick {
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    filter: drop-shadow(0 6px 3px #290c08aa);
+  }
+  .flare {
+    left: 24%;
+    top: 46%;
+    width: 32%;
+    height: 37%;
+    background: radial-gradient(
+      closest-side,
+      #fff 2%,
+      #fff497 8%,
+      #ff9500a6 30%,
+      transparent
+    );
+    mix-blend-mode: plus-lighter;
+  }
+  i {
+    background: #fff7bc;
+    height: 1.2%;
+    box-shadow:
+      0 0 5px 1px orange,
+      0 0 13px 2px #ff5e00;
+    animation: glint 3.4s infinite;
+    opacity: 0.2;
+  }
+  @keyframes glint {
+    50% {
+      opacity: 1;
+      translate: 6px -15px;
+    }
+  }
+  @media (max-width: 760px) {
+    .strike {
+      width: 108%;
+      left: -3%;
+      bottom: -5%;
+    }
+    .scene {
+      background: radial-gradient(
+        ellipse at 47% 82%,
+        #ef8300,
+        #692008 25%,
+        #100c0c 59%
+      );
+    }
+  }
+</style>

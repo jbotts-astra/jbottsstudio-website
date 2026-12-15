@@ -1,0 +1,32 @@
+---
+import Layout from "../../../../layouts/BaseLayout.astro";
+import { notes, url, historyPath, stamp, label } from "../../../../site";
+export function getStaticPaths() {
+  return notes.map((note, i) => ({
+    params: { slug: note.slug },
+    props: { note, older: notes[i + 1] },
+  }));
+}
+const { note: n, older } = Astro.props;
+const { Content } = n;
+---
+
+<Layout title={n.title} description={n.description}>
+  <article class="wrap pad article">
+    <a class="kicker" href={url(historyPath)}>
+      ← Tap Them Rocks! / Patch notes
+    </a>
+    <h1>{n.title}</h1>
+    <div class="meta">
+      <b>{label(n)}</b> {stamp(n)} {n.versions.map((v) => "v" + v).join(", ")}{" "}
+      {n.builds.length ? " · Build " + n.builds.join(", ") : ""}
+    </div>
+    <h3>{n.description}</h3>
+    <Content />
+    {older && (
+      <a class="entry" href={url(historyPath + older.slug + "/")}>
+        Earlier update · {older.title} →
+      </a>
+    )}
+  </article>
+</Layout>
