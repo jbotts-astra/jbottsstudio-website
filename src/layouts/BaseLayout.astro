@@ -3,7 +3,7 @@ import "../styles/global.css";
 import { url, art, channel, game, historyPath } from "../site";
 const {
   title,
-  description = "JBottsStudio, independent games from Maine. Explore Tap Them Rocks! Mine & Smelt! and follow its development on Android.",
+  description = "JBottsStudio is an independent game studio. Explore Tap Them Rocks! Mine & Smelt! and follow its development on Android.",
 } = Astro.props;
 const nav = [
   ["Home", ""],
@@ -83,7 +83,7 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
           <a href={channel}>YouTube ↗</a>
         </div>
         <div class="credit">
-          © {new Date().getFullYear()} JBottsStudio <span>Maine, USA</span>
+          © {new Date().getFullYear()} JBottsStudio
         </div>
       </div>
     </footer>
