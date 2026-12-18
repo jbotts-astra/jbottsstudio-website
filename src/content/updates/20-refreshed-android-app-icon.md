@@ -6,13 +6,12 @@ slug: "refreshed-android-app-icon"
 order: 20
 channel: "closed-beta"
 date: "2026-12-18"
-dateKind: "submission"
-status: "in-review"
+dateKind: "release"
 versions: ["0.14.16"]
 builds: [42]
 ---
 
-This build was submitted to Google Play for **closed Alpha testing**. It’s in review and not available to testers yet. This isn’t a public release.
+Build 42 became available to selected testers on December 18 at 8:46 a.m. Eastern through Google Play’s **closed Alpha test**. This isn’t a public release.
 
 - Updated the Android launcher icon to match the Google Play artwork.
 - Regular gameplay is unchanged.
