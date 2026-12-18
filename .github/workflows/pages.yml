@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      message:
+        description: 'Title-screen text (1–80 characters)'
+        type: string
+        required: true
+      expiry_days:
+        description: 'Days to show the message (1–30)'
+        type: string
+        required: true
+        default: '7'
 
 permissions:
   contents: read
@@ -13,10 +23,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  publish-message:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.save.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Update the title message
+        env:
+          TITLE_MESSAGE: ${{ inputs.message }}
+          TITLE_EXPIRY_DAYS: ${{ inputs.expiry_days }}
+        run: node scripts/set-title-message.mjs
+      - name: Save and push the title message
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/title-message.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update in-game title message"
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: publish-message
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.publish-message.result == 'skipped' || needs.publish-message.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.publish-message.outputs.commit || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
