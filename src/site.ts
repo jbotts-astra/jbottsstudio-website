@@ -16,6 +16,7 @@ export const notes = Object.values(
       game: string;
       channel: string;
       date: string | null;
+      status?: "in-review";
       versions: string[];
       builds: number[];
     };
@@ -25,15 +26,18 @@ export const notes = Object.values(
   .map(({ frontmatter, Content }) => ({ ...frontmatter, Content }))
   .filter((n) => n.game === "tap-them-rocks")
   .sort((a, b) => b.order - a.order);
-export const stamp = (n: (typeof notes)[number]) =>
-  n.date
+export const stamp = (n: (typeof notes)[number]) => {
+  const date = n.date
     ? new Date(n.date + "T12:00Z").toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
         year: "numeric",
         timeZone: "UTC",
       })
-    : "Early prototype";
+    : null;
+  if (n.status === "in-review") return date ? "· Submitted " + date + " · In review" : "· In review";
+  return date ?? "Early prototype";
+};
 export const label = (n: (typeof notes)[number]) =>
   n.channel === "closed-beta"
     ? "Closed beta"
