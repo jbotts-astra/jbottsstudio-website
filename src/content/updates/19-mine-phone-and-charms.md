@@ -5,14 +5,13 @@ game: "tap-them-rocks"
 slug: "mine-phone-and-charms"
 order: 19
 channel: "closed-beta"
-date: "2026-12-17"
-dateKind: "submission"
-status: "in-review"
+date: "2026-12-18"
+dateKind: "release"
 versions: ["0.14.14"]
 builds: [40]
 ---
 
-We submitted this build to Google Play for **closed Alpha testing** on December 17 (Eastern time). It's still in review, so testers can't install it yet. This isn't a public launch.
+Build 40 became available to selected testers on December 18 at 12:23 a.m. Eastern through Google Play’s **closed Alpha test**. It was submitted on December 17 (Eastern time). This isn’t a public release.
 
 ### Your new Mine Phone
 
