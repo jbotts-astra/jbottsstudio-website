@@ -1,46 +1,25 @@
 ---
 import Layout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
+import FeaturedGames from "../components/FeaturedGames.astro";
+import GameLineup from "../components/GameLineup.astro";
 import News from "../components/News.astro";
-import { url, game, art } from "../site";
+import { url } from "../site";
 ---
-
 <Layout>
-  <Hero />
-  <section class="wrap pad">
-    <div class="row">
-      <h2>Latest news</h2>
-      <a href={url("news/")}>
-        View all news <span>→</span>
-      </a>
-    </div>
-    <News />
-  </section>
+  <FeaturedGames />
+  <GameLineup />
   <section class="band">
-    <div class="wrap pad split">
-      <div>
-        <p class="kicker">Our games</p>
-        <h2>One rock at a time.</h2>
-        <p>
-          Break your first boulder by hand. Hire a crew, feed the Crusher and
-          turn raw ore into alloys in Tap Them Rocks! Mine &amp; Smelt!
-        </p>
-        <a class="textlink" href={url(game)}>
-          Inside the mine →
-        </a>
+    <div class="wrap pad">
+      <div class="row">
+        <div><p class="kicker">Tap Them Rocks!</p><h2>Latest news</h2></div>
+        <a href={url("news/")}>View all news <span>→</span></a>
       </div>
-      <a class="triptych" href={url(game)} aria-label="See gameplay">
-        {["crusher", "mine", "hub"].map((name) => (
-          <img loading="lazy" src={art(name)} alt="" />
-        ))}
-      </a>
+      <News />
     </div>
   </section>
   <section class="wrap pad">
     <p class="kicker">JBottsStudio</p>
     <h2>Independent game studio.</h2>
-    <a class="textlink" href={url("about/")}>
-      About the studio →
-    </a>
+    <a class="textlink" href={url("about/")}>About the studio →</a>
   </section>
 </Layout>

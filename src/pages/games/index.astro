@@ -1,23 +1,12 @@
 ---
 import Layout from "../../layouts/BaseLayout.astro";
-import { art, game, title, url } from "../../site";
+import GameLineup from "../../components/GameLineup.astro";
 ---
-
 <Layout title="Games">
   <section class="wrap pad">
     <p class="kicker">JBottsStudio</p>
     <h1>Our games</h1>
-    <a class="feature split" href={url(game)}>
-      <img src={art("wordmark")} alt="" />
-      <div>
-        <p class="kicker">Android · Coming soon</p>
-        <h2>{title}</h2>
-        <p>
-          Run a mine from your phone. Tap to break boulders and build a crew
-          that keeps digging while you're away.
-        </p>
-        <span class="textlink">Explore game →</span>
-      </div>
-    </a>
+    <p>Explore the mine or take a first look at life in Clover Hollow.</p>
   </section>
+  <GameLineup heading={false} />
 </Layout>

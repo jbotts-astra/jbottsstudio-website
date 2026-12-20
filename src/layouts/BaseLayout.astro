@@ -1,9 +1,9 @@
 ---
 import "../styles/global.css";
-import { url, art, channel, game, historyPath } from "../site";
+import { url, art, channel, game, historyPath, acreLogs } from "../site";
 const {
   title,
-  description = "JBottsStudio is an independent game studio. Explore Tap Them Rocks! Mine & Smelt! and follow its development on Android.",
+  description = "JBottsStudio is an independent game studio. Explore Tap Them Rocks! Mine & Smelt! and follow the development of The Last Acre.",
 } = Astro.props;
 const nav = [
   ["Home", ""],
@@ -77,6 +77,7 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
           </a>
           <a href={url(game)}>Tap Them Rocks!</a>
           <a href={url(historyPath)}>Patch notes</a>
+          <a href={url(acreLogs)}>The Last Acre dev logs</a>
           <a href={url("support/")}>Support</a>
           <a href={url("contact/")}>Contact</a>
           <a href={url("privacy/")}>Privacy</a>
