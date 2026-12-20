@@ -86,11 +86,27 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
           <a href={channel}>YouTube ↗</a>
         </div>
         <div class="credit">
-          © {new Date().getFullYear()} JBottsStudio
+          <span>© {new Date().getFullYear()} JBottsStudio</span>
+          <div class="site-hits" data-site-hits>
+            <img
+              src="https://hits.sh/jbotts-astra.github.io/jbottsstudio-website.svg?view=total&amp;style=plastic&amp;label=SITE%20HITS&amp;labelColor=28221a&amp;color=ffb52b"
+              alt="Site hits since the counter was added"
+              height="20"
+              fetchpriority="low"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
         </div>
       </div>
     </footer>
     <script>
+      const hitBadge = document.querySelector<HTMLImageElement>("[data-site-hits] img");
+      if (hitBadge) {
+        const hideBadge = () => { hitBadge.parentElement?.setAttribute("hidden", ""); };
+        if (hitBadge.complete && !hitBadge.naturalWidth) hideBadge();
+        else hitBadge.addEventListener("error", hideBadge, { once: true });
+      }
       const menu = document.querySelector("#menu")!;
       function toggle(open: boolean) {
         menu.setAttribute("aria-expanded", String(open));
@@ -114,3 +130,8 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
     </script>
   </body>
 </html>
+
+<style>
+  .site-hits { background: #1e1912; border: 1px solid #55412a; box-shadow: inset 0 1px #ffffff17; border-radius: 3px; padding: 4px 5px; }
+  .site-hits img { display: block; height: 20px; width: auto; filter: none; }
+</style>
