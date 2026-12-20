@@ -1,20 +1,21 @@
 ---
 import Hero from "./Hero.astro";
-import { art, acreLogs, url } from "../site";
+import { art, acreLogs, heliarch, url } from "../site";
 ---
 <section class="showcase" aria-label="Featured games" aria-roledescription="carousel" data-showcase>
   <div class="showcase-controls wrap" hidden data-controls>
     <div class="switcher" role="group" aria-label="Choose a featured game">
-      <button type="button" data-select="0" aria-controls="feature-mine" aria-pressed="true">01 <span>Tap Them Rocks</span></button>
-      <button type="button" data-select="1" aria-controls="feature-acre" aria-pressed="false">02 <span>The Last Acre</span></button>
+      <button type="button" data-select="0" aria-controls="feature-mine" aria-pressed="true"><span class="num" aria-hidden="true">01</span> <span>Tap Them Rocks</span></button>
+      <button type="button" data-select="1" aria-controls="feature-acre" aria-pressed="false"><span class="num" aria-hidden="true">02</span> <span>The Last Acre</span></button>
+      <button type="button" data-select="2" aria-controls="feature-heliarch" aria-pressed="false"><span class="num" aria-hidden="true">03</span> <span>Heliarch</span></button>
       <button type="button" data-toggle aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button>
     </div>
   </div>
   <div class="slides" data-slides>
-    <div id="feature-mine" class="slide active" data-slide role="group" aria-roledescription="slide" aria-label="Tap Them Rocks, 1 of 2">
+    <div id="feature-mine" class="slide active" data-slide role="group" aria-roledescription="slide" aria-label="Tap Them Rocks, 1 of 3">
       <Hero />
     </div>
-    <div id="feature-acre" class="slide" data-slide inert aria-hidden="true" role="group" aria-roledescription="slide" aria-label="The Last Acre, 2 of 2">
+    <div id="feature-acre" class="slide" data-slide inert aria-hidden="true" role="group" aria-roledescription="slide" aria-label="The Last Acre, 2 of 3">
       <div class="acre">
         <img class="farm" src={art("last-acre-farm")} alt="" width="1340" height="786" />
         <div class="wrap acre-content">
@@ -23,6 +24,19 @@ import { art, acreLogs, url } from "../site";
             <h2>The Last<br />Acre</h2>
             <p>Grow your crops, take your harvest to town, and make a home on the edge of Clover Hollow.</p>
             <a class="button" href={url(acreLogs)}>Read the dev logs <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="feature-heliarch" class="slide" data-slide inert aria-hidden="true" role="group" aria-roledescription="slide" aria-label="Heliarch, 3 of 3">
+      <div class="acre frontier">
+        <img class="farm battlefield" src={art("heliarch-battlefield")} alt="" width="1100" height="700" />
+        <div class="wrap acre-content">
+          <div>
+            <p class="kicker">Real-time strategy · Prototype</p>
+            <h2>Heliarch</h2>
+            <p>Command an armored fleet across desert, canyon and salt flats. Hold the line, gather flux and take the enemy Spire.</p>
+            <a class="button" href={url(heliarch)}>Explore Heliarch <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -106,6 +120,12 @@ import { art, acreLogs, url } from "../site";
   .switcher button { min-height: 44px; min-width: 44px; padding: 0 11px; border-radius: 5px; color: #ece5d5; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .switcher button[aria-pressed="true"], .switcher button:hover { background: #f0dfbd; color: #211810; }
   .switcher span { margin-left: 3px; }
+  .frontier { background: #151515; }
+  .frontier::after { background: linear-gradient(90deg,#12181a 3%,#12181aef 27%,#12181a9e 47%,transparent 72%),linear-gradient(0deg,#12181a8a,transparent 25%); }
+  .frontier h2 { font-family: Saira, Impact, sans-serif; letter-spacing: -.045em; font-size: clamp(44px,7.4vw,118px); text-transform: uppercase; color: #e9f8ee; }
+  .frontier .kicker { color: #91e4da; }
+  .frontier .button { background: #a8e9de; border-color: #a8e9de; }
+  .battlefield { object-position: 58% 53%; }
   @media(max-width:760px) {
     .showcase { padding-bottom: 66px; }
     .showcase-controls { justify-content: center; bottom: 8px; width: 96%; }
@@ -115,6 +135,11 @@ import { art, acreLogs, url } from "../site";
     .acre-content p:not(.kicker) { max-width: 33ch; margin-block: .75em; }
     .farm { width: 100%; height: 82%; object-position: 64% 50%; }
     .acre::after { background: linear-gradient(0deg,#121810 17%,#121810e8 38%,#1218103d 70%,transparent 89%); }
+    .frontier::after { background: linear-gradient(0deg,#12181a 17%,#12181ae8 38%,#12181a3d 70%,transparent 89%); }
+    .frontier h2 { font-size: clamp(46px,13vw,72px); }
+    .switcher button { padding-inline: 6px; }
+    .switcher span { margin-left: 0; }
+    .switcher .num { display: none; }
   }
   @media(prefers-reduced-motion:reduce) { .slide { transition: none; } }
 </style>

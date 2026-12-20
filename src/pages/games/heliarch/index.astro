@@ -1,0 +1,63 @@
+---
+import Layout from "../../../layouts/BaseLayout.astro";
+import { art, url } from "../../../site";
+const sectors = [
+  ["01", "Amber Rift", "Open desert", "Long sight lines give fast units room to maneuver."],
+  ["02", "Cinder Pass", "Volcanic canyons", "Narrow routes turn chokepoints into the heart of a skirmish."],
+  ["03", "Salt Crown", "Frozen salt flats", "An alternate victory condition makes controlling territory matter."],
+];
+---
+<Layout title="Heliarch" description="An early real-time strategy prototype from JBottsStudio. Command a fleet across three distinct skirmish sectors." socialImage={art("heliarch-battlefield")}>
+  <section class="battle-hero">
+    <div class="wrap pad battle-grid">
+      <div>
+        <a class="back" href={url("games/")}>← All games</a>
+        <p class="kicker">Real-time strategy · Prototype</p>
+        <h1>Heliarch</h1>
+        <p>Gather flux, field an armored fleet, and take the enemy Spire. Three skirmish sectors put open terrain, tight passes, and territory control to the test.</p>
+        <a class="button dispatch" href="#dev-update">Read the development update <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src={art("heliarch-battlefield")} alt="Armored vehicles and a Spire on a desert battlefield in the Heliarch prototype" width="1100" height="700" fetchpriority="high" />
+        <figcaption>Early prototype battlefield</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap pad">
+    <p class="kicker">Skirmish select</p>
+    <h2>Three sectors</h2>
+    <div class="sectors">
+      {sectors.map(([index, name, terrain, description]) => (
+        <article><p class="kicker">{index} · {terrain}</p><h3>{name}</h3><p>{description}</p></article>
+      ))}
+    </div>
+  </section>
+  <article class="band" id="dev-update">
+    <div class="wrap pad update">
+      <p class="kicker">Development update · <time datetime="2026-12-19">December 19, 2026</time></p>
+      <h2>First look at Heliarch</h2>
+      <p>The v0.2 prototype gives each of the three battlefields its own terrain and tactical feel. It also brings a command sidebar, mission previews, production indicators, and a separate score for each sector.</p>
+      <p>Heliarch is still in development. This is a studio preview, not a public release.</p>
+      <a class="textlink" href={url("news/")}>Back to studio news →</a>
+    </div>
+  </article>
+</Layout>
+<style>
+  .battle-hero { background: radial-gradient(ellipse at 77% 45%,#4b3e29,#171d1b 46%,#0e1517 78%); }
+  .battle-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: center; gap: clamp(23px,5vw,78px); }
+  .battle-grid h1 { font-size: clamp(44px,8vw,120px); }
+  .kicker,.back { color: #9be1d5; }
+  .back { display:inline-block; margin-bottom: 25px; font-weight: bold; }
+  .dispatch { background:#b9e9de; border-color:#b9e9de; }
+  figure { margin: 0; }
+  figure img { width:100%; border-radius:11px; border:1px solid #9d7f51; }
+  figcaption { margin-top:10px; color:#ddd0ba; font-size:12px; }
+  .sectors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: clamp(12px,2vw,26px); margin-top:29px; }
+  .sectors article { border:1px solid #31413c; border-top:3px solid #59948a; border-radius:9px; background:#151c1c; padding:clamp(16px,3vw,32px); }
+  .sectors article .kicker { margin-bottom:8px; }
+  .sectors article p:last-child { margin-bottom:0; }
+  .sectors article:nth-child(2) { border-top-color:#ca7356; }
+  .sectors article:nth-child(3) { border-top-color:#acc0d3; }
+  #dev-update { scroll-margin-top:85px; }
+  @media(max-width:760px) { .battle-grid,.sectors { grid-template-columns:1fr; } }
+</style>

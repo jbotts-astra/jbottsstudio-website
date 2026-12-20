@@ -1,5 +1,5 @@
 ---
-import { art, title, url, game, acreLogs } from "../site";
+import { art, title, url, game, acreLogs, heliarch } from "../site";
 const { heading = true } = Astro.props;
 ---
 <section class="wrap pad lineup" aria-label="Studio game lineup">
@@ -23,12 +23,21 @@ const { heading = true } = Astro.props;
         <span>Read dev logs →</span>
       </div>
     </a>
+    <a class="game-tile strategy" href={url(heliarch)}>
+      <div class="media"><img src={art("heliarch-battlefield")} alt="Heliarch prototype battlefield with an armored fleet in a desert basin" loading="lazy" width="1100" height="700" /></div>
+      <div class="tile-copy">
+        <p class="kicker">Real-time strategy · Prototype</p>
+        <h3>Heliarch</h3>
+        <p>Gather flux, build up your fleet, and take the enemy Spire in three distinct skirmish sectors.</p>
+        <span>Explore game →</span>
+      </div>
+    </a>
   </div>
 </section>
 <style>
   .line-head { margin-bottom: 26px; }
   .line-head .kicker { margin-bottom: 10px; }
-  .line-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,3vw,38px); }
+  .line-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,3vw,38px); }
   .game-tile { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #3a3023; border-radius: 14px; background: #151210; }
   .game-tile:hover { color: inherit; border-color: #c9a462; }
   .game-tile:hover img { transform: scale(1.025); }
@@ -42,5 +51,8 @@ const { heading = true } = Astro.props;
   .tile-copy span { display: inline-block; margin-top: auto; padding-top: 5px; font-weight: 700; color: #f2cc86; }
   .farming .kicker, .farming .tile-copy span { color: #cbda96; }
   .lineup:not(:has(.line-head)) { padding-top: 0; }
+  .strategy { background: #121b1c; border-color: #304b47; }
+  .strategy .kicker, .strategy .tile-copy span { color: #99ded2; }
+  @media(max-width:950px) { .line-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   @media(max-width:670px) { .line-grid { grid-template-columns: 1fr; } }
 </style>

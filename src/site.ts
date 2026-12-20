@@ -4,6 +4,7 @@ export const art = (name: string) => url("art/" + name + ".webp");
 export const trailer = "https://www.youtube.com/shorts/EauwovAzSP0";
 export const game = "games/tap-them-rocks/";
 export const acreLogs = "games/the-last-acre/dev-logs/";
+export const heliarch = "games/heliarch/";
 export const historyPath = game + "updates/";
 export const channel = "https://www.youtube.com/@jbotts";
 export const title = "Tap Them Rocks! Mine & Smelt!";
