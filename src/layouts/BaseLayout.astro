@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { url, art, channel, game, historyPath, acreLogs } from "../site";
 const {
   title,
+  socialImage = art("wordmark"),
   description = "JBottsStudio is an independent game studio. Explore Tap Them Rocks! Mine & Smelt! and follow the development of The Last Acre.",
 } = Astro.props;
 const nav = [
@@ -24,7 +25,7 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
     <title>{title ? title+' — JBottsStudio' : 'JBottsStudio — Independent Games'}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#09090a" />
-    <meta property="og:image" content={new URL(art("wordmark"), Astro.site)} />
+    <meta property="og:image" content={new URL(socialImage, Astro.site)} />
     <link rel="icon" href={art("studio")} />
   </head>
   <body>
