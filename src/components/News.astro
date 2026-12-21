@@ -1,27 +1,10 @@
 ---
-import { url, art, notes, stamp, historyPath, label, acreLogs, heliarch } from "../site";
-const { all = false, studio = false, developmentOnly = false } = Astro.props;
-const list = developmentOnly ? [] : all ? notes : notes.slice(0, studio ? 1 : 3);
-const studioItems = [
-  { game: "Heliarch", title: "First look at Heliarch", kind: "Prototype", version: "v0.2", image: "heliarch-battlefield", date: "Dec 19, 2026", path: heliarch + "#dev-update" },
-  { game: "The Last Acre", title: "A front door for The Last Acre", kind: "Dev log", version: "v0.5", image: "last-acre-farm", date: "Dec 19, 2026", path: acreLogs + "#window" },
-];
+import { url, art, notes, stamp, historyPath, label } from "../site";
+const { all = false } = Astro.props;
+const list = all ? notes : notes.slice(0, 3);
 const stones = ["diamond","gold","iron","coal","copper","diamond","emerald","voidstone"];
 ---
 <div class="cards">
-  {studio && studioItems.map((n) => (
-    <a class="card" href={url(n.path)}>
-      <div class="cover studio-cover">
-        <img loading="lazy" src={art(n.image)} alt="" />
-        <span>{n.version}</span>
-      </div>
-      <div class="copy">
-        <div class="meta"><b>{n.game}</b> {n.date}</div>
-        <h3>{n.title}</h3>
-        <small>{n.kind} <span>↗</span></small>
-      </div>
-    </a>
-  ))}
   {list.map((n) => (
     <a class="card" href={url(historyPath + n.slug + "/")}>
       <div class="cover">
@@ -36,9 +19,3 @@ const stones = ["diamond","gold","iron","coal","copper","diamond","emerald","voi
     </a>
   ))}
 </div>
-<style>
-  .studio-cover::after { position:absolute; inset:0; content:""; background:linear-gradient(0deg,#10140fe6,transparent 68%); }
-  .studio-cover img { width:100%; height:100%; inset:0; object-fit:cover; object-position:center 58%; transform:none; filter:none; }
-  .card:hover .studio-cover img { transform:scale(1.04); }
-  .studio-cover span { z-index:1; }
-</style>

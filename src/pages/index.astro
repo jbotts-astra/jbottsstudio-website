@@ -1,20 +1,18 @@
 ---
 import Layout from "../layouts/BaseLayout.astro";
-import FeaturedGames from "../components/FeaturedGames.astro";
-import GameLineup from "../components/GameLineup.astro";
+import Hero from "../components/Hero.astro";
 import News from "../components/News.astro";
 import { url } from "../site";
 ---
 <Layout>
-  <FeaturedGames />
-  <GameLineup />
+  <Hero />
   <section class="band">
     <div class="wrap pad">
       <div class="row">
         <div><p class="kicker">From the studio</p><h2>Latest news</h2></div>
         <a href={url("news/")}>View all news <span>→</span></a>
       </div>
-      <News studio />
+      <News />
     </div>
   </section>
   <section class="wrap pad">
