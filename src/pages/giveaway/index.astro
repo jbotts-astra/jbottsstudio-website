@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/BaseLayout.astro";
+import { url } from "../../site";
+// Approved January giveaway; this responder link does not expose responses.
+const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSc8tpX5B0S21WMOQtCNglDliDP7m2tQSVbpMPcnsL7HLK-HdQ/viewform?usp=header";
+const enabled = true;
+const closeAt = "2027-01-31T05:00:00Z";
+---
+<Layout title="$100 Community Giveaway" description="JBottsStudio community giveaway, one $100 prize. Free entry; closes January 30, 2027.">
+  <section class="giveaway-hero">
+    <div class="wrap pad giveaway-grid">
+      <div>
+        <p class="kicker">JBottsStudio · Community giveaway</p>
+        <h1>Thank you for<br/><span>the support.</span></h1>
+        <p>To celebrate our growing community, we’re giving one person a chance to win $100 USD.</p>
+        <div class="facts">
+          <div><small>Ends</small><strong>JAN 30, 2027</strong><span>11:59 PM Eastern</span></div>
+          <div><small>Drawing</small><strong>JAN 31, 2027</strong><span>One random winner</span></div>
+        </div>
+        <p class="free">No purchase, download, subscription or social follow required.</p>
+        {enabled
+          ? <a class="button enter" id="giveaway-enter" href={formURL} rel="noopener noreferrer" data-close={closeAt}>Enter free →</a>
+          : <span class="button enter disabled" aria-disabled="true">Entry form opens after approval</span>}
+        <p class="note" id="giveaway-status" aria-live="polite">{enabled ? "Open to eligible U.S. residents. Read the rules below." : "Draft preview only. No entries are being accepted."}</p>
+      </div>
+      <div class="prize" aria-label="One hundred dollar US prize">
+        <p class="kicker">One winner</p><div class="amount"><sup>$</sup>100</div><div class="prize-label">USD CASH PRIZE</div>
+        <div class="stripe"></div><p class="prize-note">FREE ENTRY · NO PURCHASE NECESSARY</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap article pad rules" id="official-rules">
+    <p class="kicker">The details</p>
+    <h2>Official rules</h2>
+    <p><strong>NO PURCHASE NECESSARY.</strong> A purchase, game download, follow, like, comment, tag, or subscription does not increase your chances of winning.</p>
+    <h3>Sponsor and eligibility</h3>
+    <p>Sponsored by JBottsStudio, contact <a href="mailto:jbottsstudio@gmail.com">jbottsstudio@gmail.com</a>. Open to legal residents of the 50 United States and District of Columbia who are at least 18 and have reached the age of majority in their state. Sponsor, sponsor representatives and their immediate family and household members are ineligible. Void where prohibited.</p>
+    <h3>Entry period and entry method</h3>
+    <p>Entry begins when the giveaway officially opens on this page and closes January 30, 2027 at 11:59 PM Eastern Time (midnight at the start of January 31). Submit a valid email address and confirm eligibility and acceptance of these rules in the linked form. Limit one entry per person; duplicate, automated, false or ineligible entries will be excluded. Newsletter consent is optional and does not affect eligibility or odds. No payment, app use, game currency or social engagement is required.</p>
+    <h3>Prize and selection</h3>
+    <p>One winner will receive $100 USD (total prize value $100). A random drawing from eligible, timely, unique entries will take place January 31, 2027. Odds depend on the number of eligible entries received. The sponsor will contact the selected entrant privately from jbottsstudio@gmail.com. The entrant must respond within 72 hours and confirm eligibility, or an alternate will be selected from the remaining eligible entries. Prize delivery will be arranged without requiring payment or sensitive account credentials. Winner is responsible for taxes, if any.</p>
+    <h3>Privacy and optional updates</h3>
+    <p>Google Forms processes the entry; the sponsor will use your email address and eligibility acknowledgement to administer the giveaway, prevent duplicate entries and contact the winner. Details are not shown to other entrants. Entrant data is not sold or published. Only if you separately opt in will your email be retained for occasional studio news; you may withdraw consent by contacting the sponsor. Non-subscriber entry records will be removed after 90 days following prize fulfillment, except where needed for legitimate recordkeeping or legal requirements. See our <a href={url("privacy/")}>website privacy notice</a> and <a href="https://policies.google.com/privacy" rel="noreferrer">Google’s privacy policy</a>.</p>
+    <h3>Platform disclaimer</h3>
+    <p>By entering, participants release Instagram from claims and liability relating to this giveaway to the extent permitted by law. This giveaway is not sponsored, endorsed, administered by, or associated with Instagram or Google. This promotion is separate from all JBottsStudio games, and no in-game currency can be redeemed for the prize.</p>
+    <h3>Questions</h3>
+    <p>Contact the studio at <a href="mailto:jbottsstudio@gmail.com">jbottsstudio@gmail.com</a>. We will never ask anyone to pay a fee to claim a prize.</p>
+  </section>
+</Layout>
+<style>
+  .giveaway-hero { background: radial-gradient(ellipse at 85% 15%, #55412533 0%, transparent 55%), #0d0d0f; border-bottom:1px solid #363139; }
+  .giveaway-grid { display:grid; align-items:center; grid-template-columns:1fr 0.78fr; gap:clamp(22px,6vw,90px); }
+  h1 span { color:var(--gold); }
+  .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:24px 0; }
+  .facts div { border:1px solid #303033; border-radius:8px; padding:16px; background:#171719; }
+  .facts small { display:block; color:#d1a34d; margin-bottom:8px; }
+  .facts strong,.facts span { display:block; }
+  .facts span { font-size:13px; color:#bcbcc2; margin-top:5px; }
+  .free { font-size:15px; font-weight:700; }
+  .enter { background:var(--gold); border-color:var(--gold); color:#0a0a0b; }
+  .disabled { opacity:0.6; transform:none !important; cursor:not-allowed; }
+  .note { font-size:14px; color:#bcbcc2; }
+  .prize { min-height:360px; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:32px; border:1px solid #534522; border-radius:15px; background:radial-gradient(ellipse at 50% 80%,#43311755,transparent 70%),#101012; }
+  .prize .kicker { margin:0 0 10px;}
+  .amount { font:800 clamp(110px,17vw,230px)/0.92 Saira,Impact,sans-serif; letter-spacing:-0.045em; color:#fff; white-space:nowrap; }
+  .amount sup { font-size:0.47em; color:var(--gold); vertical-align:0.7em; }
+  .prize-label { font:800 clamp(18px,2.5vw,35px)/1.2 Saira,Arial,sans-serif; color:var(--gold); letter-spacing:0.08em; }
+  .stripe { width:60%; height:2px; background:var(--gold); margin:24px 0 4px; }
+  .prize-note { font-size:11px; letter-spacing:0.12em; font-weight:700; margin:16px 0 0; }
+  .rules a { color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:760px) { .giveaway-grid { grid-template-columns:1fr; gap:28px; } .prize { min-height:290px; grid-row:1; } .amount { font-size:clamp(94px,28vw,180px); } .prize-label { font-size:22px; } .enter { width:100%; } .facts div { padding:12px; } .facts strong { font-size:14px; } }
+</style>
+<script>
+  const link = document.querySelector<HTMLAnchorElement>("#giveaway-enter");
+  if (link) {
+    const finish = Date.parse(link.dataset.close || "");
+    const update = () => {
+      if (!Number.isFinite(finish) || Date.now() >= finish) {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+        link.classList.add("disabled");
+        link.textContent = "Entries closed";
+        document.querySelector("#giveaway-status")!.textContent = "Thank you for entering. The drawing is January 31.";
+      }
+    };
+    update(); setInterval(update, 15000);
+  }
+</script>
