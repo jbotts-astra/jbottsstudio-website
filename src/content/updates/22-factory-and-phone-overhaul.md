@@ -5,14 +5,13 @@ game: "tap-them-rocks"
 slug: "factory-and-phone-overhaul"
 order: 22
 channel: "closed-beta"
-status: "in-review"
 date: "2026-12-22"
-dateKind: "submission"
+dateKind: "release"
 versions: ["0.14.18"]
 builds: [44]
 ---
 
-Build 44 was submitted to Google Play’s **closed Alpha test** on December 22. It is awaiting review and is not yet available to testers. This is not a public release.
+Build 44 became available to selected testers in Google Play’s **closed Alpha test** on December 22. This is not a public release.
 
 - **Smelter overhaul:** A redesigned industrial furnace, animated casting conveyor and collection bin give the smelting process a clearer visual flow.
 - **Crusher overhaul:** Watch ore enter the hydraulic press, break into smaller pieces, pass through seven crushing gears, and travel to the rail-mounted collection cart. Moving workers, dust, and ore effects bring the factory to life.
