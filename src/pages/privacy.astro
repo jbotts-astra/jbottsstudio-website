@@ -9,8 +9,8 @@ import { url } from "../site";
     <h1>Privacy</h1>
     <h3>Studio website</h3>
     <p>
-      This site uses local fonts and artwork. It has no account system, tracking
-      scripts or advertising cookies. The hosting provider receives connection
+      This site uses local fonts and artwork. It has no mandatory account, tracking
+      scripts or advertising cookies. The optional First Drive ranked test uses a pseudonymous guest identifier. The hosting provider receives connection
       information when serving pages.
     </p>
     <p>
@@ -26,6 +26,10 @@ import { url } from "../site";
     </p>
     <h3>Community giveaway</h3>
     <p>The January giveaway collects a valid email address and eligibility confirmation through Google Forms. Entries are private and used to administer the drawing and contact the winner. Studio updates require a separate, optional opt-in and can be unsubscribed from at any time. We do not sell or publicly disclose entrant information. For retention, eligibility and contact details, see the <a href={url("giveaway/#official-rules")}>official giveaway rules</a>.</p>
+    <h3 id="first-drive">First Drive prototype</h3>
+    <p>Local progress, display settings and a random guest token are stored on your device. When online rankings are enabled, Cloudflare receives your connection details and the game submits your generated nickname, verified distance, random guest/session identifiers and timing to maintain the weekly and lifetime leaderboards. Only the generated nickname, distance and cosmetic trophy count are displayed publicly. No email, password or real name is needed.</p>
+    <p>Short-lived hashed connection markers are used to limit excessive guest creation and are cleared by scheduled cleanup. Ranked records persist to support lifetime rankings. You can disable online rankings in game Options, clear local data in your browser, or <a href={url("contact/")}>contact the studio</a> about removing a ranked record. Clearing local data may make your prior guest record inaccessible to you. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+    <p>Recorded locomotive sounds are bundled locally, not streamed. <a href={url("train-test/audio-credits.html")}>Audio source credits</a>.</p>
     <h3>Tap Them Rocks! Mine &amp; Smelt!</h3>
     <p>
       The Android beta stores progress on your device and includes optional
