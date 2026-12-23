@@ -9,6 +9,7 @@ const {
 const nav = [
   ["Home", ""],
   ["Games", "games/"],
+  ["Train Test", "train-test/"],
   ["News", "news/"],
   ["About", "about/"],
   ["Support", "support/"],
@@ -132,4 +133,6 @@ const current = Astro.url.pathname.replace(url(), "").split("/")[0];
 <style>
   .site-hits { background: #1e1912; border: 1px solid #55412a; box-shadow: inset 0 1px #ffffff17; border-radius: 3px; padding: 4px 5px; }
   .site-hits img { display: block; height: 20px; width: auto; filter: none; }
+  @media (min-width: 761px) { nav { gap: clamp(0.8rem, 1.8vw, 2.7rem); } nav a { white-space: nowrap; } }
+  @media (max-width: 760px) { nav { max-height: calc(100dvh - 64px); overflow-y: auto; } }
 </style>
