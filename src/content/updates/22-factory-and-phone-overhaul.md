@@ -27,8 +27,8 @@ Earlier Alpha gameplay compared with Build 44 test captures. The final Crusher b
 
 ### Smelter
 
-![Before: the earlier Smelter with a hanging crucible. After: the redesigned industrial furnace feeding a casting conveyor and collection bin.](/jbottsstudio-website/art/build44-smelter-comparison.webp)
+<img src="../../../../art/build44-smelter-comparison.webp" alt="Before: the earlier Smelter with a hanging crucible. After: the redesigned industrial furnace feeding a casting conveyor and collection bin." />
 
 ### Crusher
 
-![Before: the earlier Crusher hopper and grinding gears. After: the hydraulic press, staffed catwalk, seven-gear crusher and rail-mounted collection cart.](/jbottsstudio-website/art/build44-crusher-comparison.webp)
+<img src="../../../../art/build44-crusher-comparison.webp" alt="Before: the earlier Crusher hopper and grinding gears. After: the hydraulic press, staffed catwalk, seven-gear crusher and rail-mounted collection cart." />

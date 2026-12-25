@@ -1,6 +1,7 @@
 export const url = (path = "") =>
   import.meta.env.BASE_URL.replace(/\/$/, "") + "/" + path;
 export const art = (name: string) => url("art/" + name + ".webp");
+export const playStore = "https://play.google.com/store/apps/details?id=com.tapthemrocks.game";
 export const trailer = "https://www.youtube.com/shorts/EauwovAzSP0";
 export const game = "games/tap-them-rocks/";
 export const historyPath = game + "updates/";

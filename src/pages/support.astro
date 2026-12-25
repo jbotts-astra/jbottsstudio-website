@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/BaseLayout.astro";
-import { url, historyPath } from "../site";
+import { url, historyPath, playStore } from "../site";
 const faq = [
   [
     "Can I download the game yet?",
-    "Tap Them Rocks! is in closed testing on Android. The public Google Play release date has yet to be announced.",
+    "Yes! Tap Them Rocks! is available for Android on Google Play.",
   ],
   [
     "How do I improve performance?",
@@ -12,7 +12,7 @@ const faq = [
   ],
   [
     "How long does offline mining last?",
-    "The current beta earns up to 90 minutes of offline income. You can choose to watch a rewarded ad to double the payout.",
+    "The game earns up to 90 minutes of offline income. You can choose to watch a rewarded ad to double the payout.",
   ],
   [
     "Why does my upgrade say MAXED?",
@@ -23,8 +23,8 @@ const faq = [
     "Game progress is stored locally. Clearing app data or uninstalling can erase it. Keep the original installation while troubleshooting.",
   ],
   [
-    "How do I report a beta issue?",
-    "Use your closed-test feedback channel. Include your phone model, Android version, game build, the room and what you tapped before the issue. Remove private information from screenshots.",
+    "How do I report a game issue?",
+    "Use the studio contact page or the support contact on Google Play. Include your phone model, Android version, game build, the room and what you tapped before the issue. Remove private information from screenshots.",
   ],
 ];
 ---
@@ -40,6 +40,7 @@ const faq = [
       </details>
     ))}
     <div class="links">
+      <a href={playStore}>Get it on Google Play →</a>
       <a href={url(historyPath)}>Check recent fixes →</a>
       <a href={url("contact/")}>Contact →</a>
     </div>

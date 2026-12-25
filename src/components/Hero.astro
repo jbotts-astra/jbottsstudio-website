@@ -1,6 +1,6 @@
 ---
 import Scene from "./Scene.astro";
-import { game, url, art, trailer, title, historyPath } from "../site";
+import { game, url, art, trailer, title, historyPath, playStore } from "../site";
 const { detail = false } = Astro.props;
 ---
 
@@ -29,10 +29,11 @@ const { detail = false } = Astro.props;
             d="M0 15Q1 7 6 5L4 1L5 0L8 4Q12 3 16 4L19 0L20 1L18 5Q23 7 24 15M6 10a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M16 10a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0"
           />
         </svg>
-        Coming soon to Android
+        Available now on Google Play
       </div>
       <div class="actions">
-        <a class="button" href={detail ? url(historyPath) : url(game)}>
+        <a class="button" href={playStore}>Get it on Google Play <span>→</span></a>
+        <a class="button line" href={detail ? url(historyPath) : url(game)}>
           {detail ? "Patch notes" : "Explore game"} <span>→</span>
         </a>
         <a class="button line" href={trailer}>
