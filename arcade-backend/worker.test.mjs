@@ -56,3 +56,16 @@ test('signed Google-provider Firebase ID token: claim succeeds, replay idempoten
   const [h,p,s]=token.split('.');assert.equal((await call(h+'.'+b64({...payload,sub:'forged'})+'.'+s)).status,401);
  } finally { globalThis.fetch=realFetch; }
 });
+
+test('issued scratch outcome is the same across devices, reveal cannot credit a second result',async()=>{
+ const {ticketFor,revealFor,makeTicket}=await import('./worker.mjs');
+ const now=Date.parse('2026-12-28T12:00:00Z');
+ const [c1,c2]=await Promise.all([claimFor(db,'scratch-test',now),claimFor(db,'scratch-test',now)]);
+ const [a,b]=await Promise.all([ticketFor(db,c1),ticketFor(db,c2)]);
+ assert.deepEqual(a,b);assert.equal(a.claimed,false);
+ const [r1,r2]=await Promise.all([revealFor(db,'scratch-test',now),revealFor(db,'scratch-test',now+1000)]);
+ assert.deepEqual(r1,r2);assert.equal(r1.claimed,true);assert.equal(r1.claimId,a.claimId);
+ assert.deepEqual(r1.grid,a.grid);assert.deepEqual(r1.prize,a.prize);
+ assert.equal(await revealFor(db,'not-the-user',now),null);
+ for(let i=0;i<200;i++){const {prize,grid}=makeTicket();const winner=prize.kind==='ore'?prize.ore:prize.kind;assert.equal(grid.length,9);assert.equal(grid.filter(v=>v===winner).length,3);for(const sym of new Set(grid))if(sym!==winner)assert.ok(grid.filter(v=>v===sym).length<=2)}
+});

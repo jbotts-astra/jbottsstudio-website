@@ -1,0 +1,33 @@
+name: Studio arcade review
+on:
+  push:
+    branches: [dev/arcade-daily-claims]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check && CF_PAGES=1 npm run build
+      - run: node --test arcade-backend/worker.test.mjs
+      - name: Test standalone games with Chromium and intercepted scratch API
+        run: |
+          python3 -m venv /tmp/arcadeqa
+          /tmp/arcadeqa/bin/pip install playwright
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_BIN" ]; then /tmp/arcadeqa/bin/playwright install chromium; else export CHROME_BIN; fi
+          /tmp/arcadeqa/bin/python scripts/arcade-qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcade-review-screens
+          path: arcade-*.png
+          if-no-files-found: ignore
+          retention-days: 3

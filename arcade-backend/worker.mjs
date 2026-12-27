@@ -33,6 +33,44 @@ export async function claimFor(db,player,now) {
  if(!claim) throw Error('claim not stored');
  return {day,claimed:true,newClaim:result.meta.changes===1,claimId:claim.claim_id,claimedAt:claim.claimed_at};
 }
+const symbols=['Stone','Coal','Copper','cash','rare','jackpot'];
+const quantities=[120,80,50];
+function randomInt(max) {
+ const buf=new Uint32Array(1),limit=2**32-2**32%max;
+ do{crypto.getRandomValues(buf)}while(buf[0]>=limit);
+ return buf[0]%max;
+}
+function shuffle(list) { for(let i=list.length-1;i>0;i--){const j=randomInt(i+1);[list[i],list[j]]=[list[j],list[i]]}return list; }
+export function makeTicket() {
+ const r=randomInt(1000);let prize;
+ if(r<720){const i=randomInt(3);prize={kind:'ore',ore:symbols[i],amount:quantities[i]};}
+ else if(r<960)prize={kind:'cash',amount:5000};
+ else if(r<995)prize={kind:'rare',amount:50000};
+ else prize={kind:'jackpot',amount:250000};
+ const winner=prize.kind==='ore'?prize.ore:prize.kind;
+ const pool=shuffle(symbols.filter(x=>x!==winner).flatMap(x=>[x,x]));
+ return {prize,grid:shuffle([winner,winner,winner,...pool.slice(0,6)])};
+}
+export async function ticketFor(db,claim) {
+ const candidate=makeTicket();
+ await db.prepare('INSERT INTO scratch_results(claim_id,prize_json,grid_json) VALUES(?,?,?) ON CONFLICT(claim_id) DO NOTHING').bind(claim.claimId,JSON.stringify(candidate.prize),JSON.stringify(candidate.grid)).run();
+ return readTicket(db,claim.claimId,claim.day);
+}
+async function readTicket(db,id,day) {
+ const row=await db.prepare('SELECT prize_json,grid_json,revealed_at FROM scratch_results WHERE claim_id=?').bind(id).first();
+ if(!row)return null;
+ const revealed=row.revealed_at!==null;
+ return {day,claimId:id,prize:JSON.parse(row.prize_json),grid:JSON.parse(row.grid_json),claimed:revealed,doubled:false,open:Array(9).fill(revealed)};
+}
+export async function revealFor(db,player,now) {
+ const day=claimDay(now),row=await db.prepare('SELECT claim_id,claimed_at FROM daily_claims WHERE player_id=? AND claim_day=?').bind(player,day).first();
+ if(!row)return null;
+ await ticketFor(db,{claimId:row.claim_id,day});
+ await db.prepare('UPDATE scratch_results SET revealed_at=? WHERE claim_id=? AND revealed_at IS NULL').bind(now,row.claim_id).run();
+ return readTicket(db,row.claim_id,day);
+}
+const rate=new Map();let minute=-1;
+function limited(player){const n=Math.floor(Date.now()/60000);if(n!==minute){rate.clear();minute=n}if(!rate.has(player)&&rate.size>=4000)return true;const count=(rate.get(player)||0)+1;rate.set(player,count);return count>30;}
 export default { async fetch(request,env) {
  const origin=request.headers.get('Origin');
  const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff'};
@@ -47,19 +85,23 @@ export default { async fetch(request,env) {
  if(path==='/health'&&request.method==='GET'){
    try {await env.DB.prepare('SELECT 1 AS ok FROM daily_claims LIMIT 1').all();return reply(200,{database:'ready',signInConfigured:!!env.FIREBASE_PROJECT_ID,launchEnabled:env.ARCADE_ENABLED==='true'});}catch{return reply(503,{database:'unavailable'});}
  }
- if(!['/daily/status','/daily/claim'].includes(path))return reply(404,{error:'not_found'});
+ if(!['/daily/status','/daily/claim','/daily/reveal'].includes(path))return reply(404,{error:'not_found'});
  if(env.ARCADE_ENABLED!=='true')return reply(503,{error:'arcade_not_launched'});
- if((path==='/daily/status'&&request.method!=='GET')||(path==='/daily/claim'&&request.method!=='POST'))return reply(405,{error:'method_not_allowed'});
+ if((path==='/daily/status'&&request.method!=='GET')||(path!=='/daily/status'&&request.method!=='POST'))return reply(405,{error:'method_not_allowed'});
  const token=request.headers.get('Authorization')?.match(/^Bearer (.+)$/)?.[1];
  let player;
  try { player=await verifyFirebase(token,env.FIREBASE_PROJECT_ID); } catch{return reply(401,{error:'sign_in_required'});}
+ if(limited(player))return reply(429,{error:'try_again_later'});
  try{
   const now=Date.now(),day=claimDay(now);
   if(path==='/daily/status'){
    const row=await env.DB.prepare('SELECT claim_id, claimed_at FROM daily_claims WHERE player_id=? AND claim_day=?').bind(player,day).first();
-   return reply(200,{day,claimed:!!row,claimId:row?.claim_id??null,claimedAt:row?.claimed_at??null});
+   const ticket=row?await ticketFor(env.DB,{claimId:row.claim_id,day}):null;
+   return reply(200,{day,claimed:!!row,claimId:row?.claim_id??null,claimedAt:row?.claimed_at??null,ticket});
   }
+  if(path==='/daily/reveal'){const ticket=await revealFor(env.DB,player,now);return ticket?reply(200,{ticket}):reply(409,{error:'ticket_required'});}
   const claim=await claimFor(env.DB,player,now);
-  return reply(claim.newClaim?201:200,claim);
+  const ticket=await ticketFor(env.DB,claim);
+  return reply(claim.newClaim?201:200,{...claim,ticket});
  }catch{return reply(503,{error:'try_again_later'});}
 }};
