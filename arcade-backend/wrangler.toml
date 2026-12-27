@@ -1,0 +1,10 @@
+name = "jbotts-arcade"
+main = "worker.mjs"
+compatibility_date = "2026-12-27"
+[vars]
+ARCADE_ENABLED = "false"
+FIREBASE_PROJECT_ID = "jbottsstudio-arcade"
+[[d1_databases]]
+binding = "DB"
+database_name = "jbotts-arcade"
+database_id = "1c1f5676-452f-410d-b81d-1a8e3ff7d189"
