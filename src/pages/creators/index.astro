@@ -1,0 +1,203 @@
+---
+import Layout from "../../layouts/BaseLayout.astro";
+import { url } from "../../site";
+const endpoint = import.meta.env.PUBLIC_CREATOR_APPLICATIONS_URL || "https://jbotts-creator-applications.jbottsstudio.workers.dev/v1/applications";
+---
+
+<Layout title="Creator Program" description="Apply to partner with JBottsStudio as a small mobile or idle game creator. Share Tap Them Rocks with your audience and help shape the game.">
+  <section class="creator-hero">
+    <div class="wrap creator-grid">
+      <div>
+        <p class="kicker">JBottsStudio · Creator program</p>
+        <h1>Build something<br /><span>with us.</span></h1>
+        <p class="lead">Make content about mobile, idle or incremental games? We want to hear from you. Small channels, passionate communities and independent voices are especially welcome.</p>
+        <div class="hero-actions">
+          <a class="button apply-action" href="#apply">Apply to join <span>→</span></a>
+          <a class="textlink" href={url("games/tap-them-rocks/")}>Explore Tap Them Rocks! ↗</a>
+        </div>
+      </div>
+      <aside class="reward-panel" aria-label="Planned creator audience rewards">
+        <p class="kicker">Planned audience reward</p>
+        <h2>Founder's<br />Starter Pack</h2>
+        <div class="reward-item"><span aria-hidden="true">$</span><div><strong>10,000</strong><p>In-game cash</p></div></div>
+        <div class="reward-item"><span aria-hidden="true">II</span><div><strong>2 charms</strong><p>Starter inventory</p></div></div>
+        <div class="reward-item"><span aria-hidden="true">⛏</span><div><strong>Founder’s Pickaxe</strong><p>Exclusive creator-program reward</p></div></div>
+        <p class="fine">Selected creators can receive their own code for viewers once redemption is available in the game. The starter pack is a virtual game benefit, not cash compensation.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap pad how">
+    <p class="kicker">Independent creators, real communities</p>
+    <h2>How it works</h2>
+    <div class="steps">
+      <article class="step"><b>01</b><h3>Tell us about your channel</h3><p>Send a short application. It's free, with no follower minimum and no account needed.</p></article>
+      <article class="step"><b>02</b><h3>Hear from the studio</h3><p>We review applications individually and contact selected creators to discuss the opportunity. Codes are not activated automatically.</p></article>
+      <article class="step"><b>03</b><h3>Share if you want to</h3><p>Selected creators can choose to share their game experience and code. Any coverage should be honest and any partnership benefit disclosed to viewers.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="apply">
+    <div class="wrap pad application-grid">
+      <div>
+        <p class="kicker">Creator applications</p>
+        <h2>Your next adventure starts here.</h2>
+        <p>Tell us where you create and what kind of games your audience loves. We’ll review your application privately and follow up if it looks like a good fit.</p>
+        <p class="muted">Applying does not guarantee selection, payment or a creator code. No review, rating, ad watch or positive coverage is required. Only creators aged 18 or over should submit.</p>
+      </div>
+      <form class="apply-form" id="creator-form" method="post" data-endpoint={endpoint}>
+        <div class="form-title">
+          <p class="kicker">Join the program</p>
+          <h3>Creator application</h3>
+          <p class="fine">All fields except the short introduction are required.</p>
+        </div>
+
+        <label for="creator">Creator or channel name</label>
+        <input id="creator" name="creator" type="text" required minlength="2" maxlength="80" autocomplete="off" />
+        <label for="platform">Main platform</label>
+        <select id="platform" name="platform" required>
+          <option disabled selected value="">Select your platform</option>
+          <option>YouTube</option><option>TikTok</option><option>Twitch</option><option>Instagram</option><option>Other</option>
+        </select>
+        <label for="channelUrl">Public channel profile URL</label>
+        <input id="channelUrl" name="channelUrl" type="url" placeholder="https://..." required maxlength="400" autocomplete="url" pattern="https://.+" />
+        <label for="email">Business contact email</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" />
+        <label for="reason">Tell us about your content <span class="optional">(optional)</span></label>
+        <textarea id="reason" name="reason" maxlength="600" rows="4" placeholder="What do you enjoy creating?"></textarea>
+        <div class="trap" aria-hidden="true" inert>
+          <label for="website">Leave this blank</label><input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="consent">
+          <input name="consent" type="checkbox" required />
+          <span>I am 18 or over and agree that JBottsStudio can use this information to review my creator application and contact me about it. See the <a href={url("privacy/#creator-program")}>privacy notice</a>.</span>
+        </label>
+        <button class="button submit" type="submit" disabled>Send application <span>→</span></button>
+        <p class="fine">Do not include passwords, private analytics, payment details or other sensitive information.</p>
+        <p id="application-status" class="status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        <noscript><p>Please enable JavaScript to securely send your application.</p></noscript>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap pad creator-faq">
+    <p class="kicker">Good to know</p>
+    <h2>Questions?</h2>
+    <details><summary>Do I need a big audience?</summary><p>No minimum follower count is required to apply. We're interested in creators whose audience enjoys mobile and idle games, not just subscriber numbers.</p></details>
+    <details><summary>Am I being paid to review the game?</summary><p>No paid arrangement is implied. The program is for optional collaboration and is not an offer of cash compensation. You can always share your honest opinion, and no Play Store rating or review is required.</p></details>
+    <details><summary>How will creator codes work?</summary><p>When the feature is available, each selected creator can receive a unique audience code. We activate codes only after the creator confirms participation. Viewers can redeem the starter pack once per game profile.</p></details>
+    <details><summary>What happens to my application details?</summary><p>They are used for review and contact about this program. We don't publish applicant information or add you to marketing lists. See our <a href={url("privacy/#creator-program")}>privacy notice</a> for details.</p></details>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#creator-form");
+  const status = document.querySelector<HTMLParagraphElement>("#application-status");
+  const submit = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+  if (form && status && submit) {
+    submit.disabled = false;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity() || submit.disabled) return;
+      const fields = new FormData(form);
+      const endpoint = form.dataset.endpoint!;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 12000);
+      submit.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      status.hidden = false;
+      status.dataset.kind = "pending";
+      status.textContent = "Sending your application…";
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          credentials: "omit",
+          cache: "no-store",
+          referrerPolicy: "no-referrer",
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            creator: String(fields.get("creator") || ""),
+            platform: String(fields.get("platform") || ""),
+            channelUrl: String(fields.get("channelUrl") || ""),
+            email: String(fields.get("email") || ""),
+            reason: String(fields.get("reason") || ""),
+            website: String(fields.get("website") || ""),
+            consent: fields.get("consent") === "on",
+          }),
+        });
+        if (response.status === 202) {
+          const result = await response.json();
+          if (result.ok !== true) throw new Error("unexpected response");
+          form.reset();
+          status.dataset.kind = "success";
+          status.textContent = "Application received! Thank you. The studio will review it and contact you if there’s a fit. No creator code has been activated.";
+        } else if (response.status === 429) {
+          status.dataset.kind = "error";
+          status.textContent = "Too many applications from this connection today. Please try again tomorrow.";
+        } else if ([400, 413, 415].includes(response.status)) {
+          status.dataset.kind = "error";
+          status.textContent = "Please check your details, including an HTTPS channel link and a valid email, then try again.";
+        } else {
+          throw new Error("unavailable");
+        }
+      } catch {
+        status.dataset.kind = "error";
+        status.textContent = "Applications are temporarily unavailable or could not be confirmed. Your entries are still here; please try again later.";
+      } finally {
+        window.clearTimeout(timeout);
+        submit.disabled = false;
+        form.removeAttribute("aria-busy");
+        status.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .creator-hero { padding-block: clamp(56px, 7vw, 112px); border-bottom:1px solid #362d22; background:radial-gradient(ellipse at 92% 20%, #6b3c1b66,transparent 62%), #100d0c; }
+  .creator-grid, .application-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:clamp(24px,5vw,90px); }
+  .creator-grid h1 { font-size:clamp(50px,6.3vw,106px); }
+  .creator-grid h1 span { color:var(--gold); }
+  .lead { max-width:44ch; }
+  .hero-actions { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:28px; }
+  .hero-actions .textlink { margin:0; }
+  .apply-action,.submit { background:var(--gold); border-color:var(--gold); color:#0b0905; }
+  .apply-action:hover,.submit:hover:not(:disabled) { background:#ffcc69; border-color:#ffcc69; }
+  .reward-panel,.apply-form { background:linear-gradient(160deg,#231a13,#121213 55%); border:1px solid #624723; border-radius:14px; padding:clamp(24px,4vw,42px); box-shadow:0 12px 50px #0004; }
+  .reward-panel h2 { font-size:clamp(33px,4vw,58px); margin-bottom:24px; }
+  .reward-item { border-top:1px solid #564530; display:flex; align-items:center; gap:16px; padding:17px 0; }
+  .reward-item > span { flex:0 0 48px; text-align:center; font:800 30px/48px Saira,sans-serif; height:48px; background:#ffb52b16; border:1px solid #a97934; color:var(--gold); border-radius:8px; }
+  .reward-item strong { display:block; font-size:clamp(18px,2vw,24px); }
+  .reward-item p { font-size:15px; margin:3px 0 0; }
+  .fine { font-size:13px; color:#c2b9ac; line-height:1.5; margin:10px 0 0; }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px; }
+  .step { border:1px solid var(--edge); background:#141415; border-radius:12px; padding:26px; }
+  .step b { color:var(--gold); display:block; font:800 38px/1 Saira,sans-serif; margin-bottom:18px; }
+  .step h3 { font-size:24px; }
+  .step p { margin-bottom:0; font-size:16px; }
+  #apply { scroll-margin-top:76px; border-block:1px solid var(--edge); overflow:visible; }
+  .application-grid { align-items:start; }
+  .application-grid h2 { font-size:clamp(42px,4.8vw,72px); }
+  .application-grid .muted { font-size:16px; }
+  .apply-form { display:grid; gap:12px; }
+  .form-title { margin-bottom:12px; }
+  .form-title .kicker { margin-bottom:10px; }
+  .form-title h3 { font-size:clamp(27px,3vw,39px); }
+  .apply-form label { font-weight:700; font-size:15px; }
+  .apply-form input:not([type=checkbox]),.apply-form select,.apply-form textarea { width:100%; min-height:50px; font:16px/1.3 Arial,sans-serif; border-radius:7px; border:1px solid #51483c; background:#0b0b0c; color:#f9f6f0; padding:12px; margin-bottom:7px; }
+  .apply-form textarea { resize:vertical; min-height:90px; }
+  .optional { color:#aaa; font-weight:400; }
+  .consent { display:grid; grid-template-columns:24px 1fr; gap:9px; font-size:14px!important; font-weight:400!important; line-height:1.5; align-items:start; margin:6px 0; }
+  .consent input { width:19px; height:19px; margin:0; accent-color:var(--gold); }
+  .consent a,.creator-faq p a { color:var(--gold); text-decoration:underline; }
+  .submit:disabled { opacity:.65; cursor:not-allowed; }
+  .trap { display:none; }
+  .status { font-size:15px; line-height:1.5; border:1px solid #69572d; border-radius:7px; padding:12px; background:#282010; margin:4px 0 0; }
+  .status[data-kind=success] { border-color:#498650; background:#13281a; color:#c1f2c7; }
+  .status[data-kind=error] { border-color:#a35a4e; background:#2c1715; color:#ffd8d2; }
+  .creator-faq { max-width:840px; }
+  .creator-faq h2 { margin-bottom:28px; }
+  .creator-faq details p { font-size:17px; }
+  @media(max-width:760px) { .creator-grid,.application-grid,.steps { grid-template-columns:minmax(0,1fr); gap:20px; } .creator-grid h1 { font-size:clamp(44px,11vw,68px); } .reward-panel,.apply-form { padding:22px; } .hero-actions { align-items:flex-start; } #apply { scroll-margin-top:64px; } }
+</style>
