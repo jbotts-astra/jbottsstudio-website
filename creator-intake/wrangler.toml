@@ -1,0 +1,21 @@
+name = "jbotts-creator-applications"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ALLOWED_ORIGINS = "https://jbottsstudio.com,https://www.jbottsstudio.com,https://jbotts-astra.github.io"
+APPLICATIONS_ENABLED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jbotts-creator-applications"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 5 * * *"]
+
+[observability]
+enabled = false
