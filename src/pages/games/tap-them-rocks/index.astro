@@ -1,7 +1,7 @@
 ---
 import Layout from "../../../layouts/BaseLayout.astro";
 import Hero from "../../../components/Hero.astro";
-import { title, art, url, historyPath } from "../../../site";
+import { art, url, historyPath } from "../../../site";
 const rooms = [
   [
     "mine",
@@ -21,11 +21,12 @@ const rooms = [
 ];
 ---
 
-<Layout title={title}>
+<Layout title="Tap Them Rocks! Idle Mining" description="Tap Them Rocks! Idle Mining is a free Android idle mining game from JBottsStudio, publicly released on Google Play December 25, 2026. No beta enrollment or tester group required. Mine, crush, smelt, automate and explore MineDown.">
   <Hero detail />
   <section class="wrap pad">
     <p class="kicker">Gameplay · Android</p>
     <h2>Inside the mine</h2>
+    <p>Tap Them Rocks! Idle Mining is publicly released and free to download on Google Play. No tester group or beta enrollment is required. The latest update introduces <a href={url("games/tap-them-rocks/updates/minedown/")}>MineDown</a>, an endless underground excavation mode.</p>
     <div class="gallery">
       {rooms.map(([img, name, copy]) => (
         <div>
