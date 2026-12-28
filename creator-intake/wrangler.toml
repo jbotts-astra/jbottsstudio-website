@@ -11,7 +11,7 @@ APPLICATIONS_ENABLED = "false"
 [[d1_databases]]
 binding = "DB"
 database_name = "jbotts-creator-applications"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1b588f5c-186c-4161-8d32-f9891cff1857"
 migrations_dir = "migrations"
 
 [triggers]
