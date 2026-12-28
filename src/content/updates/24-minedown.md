@@ -5,7 +5,6 @@ game: "tap-them-rocks"
 slug: "minedown"
 order: 24
 channel: "release"
-status: "in-review"
 date: "2026-12-27"
 dateKind: "release"
 versions: ["1.1.1"]
@@ -22,6 +21,8 @@ MineDown gives your pickaxe a whole new purpose. Head to the fourth room on the 
 - **Performance and compatibility.** Choose Low, Medium or High visuals. Graphics settings do not change progression or economy. This update also includes improved Android fullscreen handling.
 - **Casino-style minigames removed.** Blackjack, Prize Wheel and Daily Scratch have been retired from the game. Existing balances and progression are preserved. The Ore Market remains.
 
-This update passed the developer's playtest on the closed beta. Build 49 has now been submitted to Google Play for public release, along with an updated content rating questionnaire and data safety disclosures. It is not publicly available yet.
+**MineDown is now live on Google Play!** Version 1.1.1 (Build 49) rolled out on December 27, 2026, with an updated content rating and data safety disclosures. The game is now rated Everyone in North America and PEGI 3 in Europe.
+
+[Play for free on Google Play](https://play.google.com/store/apps/details?id=com.tapthemrocks.game).
 
 Thank you for playing and helping us shape Tap Them Rocks!
