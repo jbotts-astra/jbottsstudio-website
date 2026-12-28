@@ -44,10 +44,12 @@ import { url } from "../site";
     <h3>Tap Them Rocks! Mine &amp; Smelt!</h3>
     <p>
       The Android game stores progress on your device and includes optional
-      rewarded ads. This website notice covers the website only. Players
-      should check the privacy policy and Data safety information in the game’s
-      Google Play listing for details about app data.
+      rewarded ads. Players should also check the privacy policy and Data safety
+      information in the game’s Google Play listing for other app data.
     </p>
+    <h3 id="creator-code-claims">Tap Them Rocks creator-code redemption</h3>
+    <p>When this optional feature is enabled, players may redeem one creator starter pack per save credential without creating an account. To validate the claim, the game sends a randomly generated save credential and the entered code over HTTPS (TLS). The claim service stores a SHA-256 hash of the credential, a claim receipt, the code, reward version and claim timestamp. It uses this information to prevent duplicate redemptions, recover previously claimed rewards, and measure aggregate redemptions by creator code. Code redemptions are not install counts or counts of distinct people.</p>
+    <p>The claim does not require an email address, advertising ID or account. Cloudflare processes temporary connection information for rate limiting; the claim backend does not store raw IP addresses. Claim records are retained while needed to prevent duplicate claims. You may request deletion by contacting <a href="mailto:jbottsstudio@gmail.com">jbottsstudio@gmail.com</a>. Keep your save exports private: they contain the credential associated with your save, and should not be posted publicly or shared with others.</p>
     <a class="textlink" href={url("contact/")}>
       Contact the studio →
     </a>
