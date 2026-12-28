@@ -16,8 +16,18 @@ import { url } from "../site";
     </div>
   </section>
   <section class="wrap pad">
+    <div class="creator-callout">
+      <div><p class="kicker">For content creators</p><h2>Build something with us.</h2><p>Make content about mobile or idle games? Explore our creator program, even if your channel is just getting started.</p></div>
+      <a class="button" href={url("creators/")}>Creator program <span>→</span></a>
+    </div>
+  </section>
+  <section class="wrap pad">
     <p class="kicker">JBottsStudio</p>
     <h2>Independent game studio.</h2>
     <a class="textlink" href={url("about/")}>About the studio →</a>
   </section>
 </Layout>
+<style>
+.creator-callout { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; border:1px solid #715029; border-radius:12px; padding:clamp(24px,4vw,52px); background:radial-gradient(ellipse at 100% 0%,#4c2d16,transparent 74%),#151313; }
+.creator-callout h2 {font-size:clamp(33px,3.8vw,64px)} .creator-callout p {max-width:55ch;} .creator-callout .button {background:var(--gold);border-color:var(--gold);color:#141009;white-space:nowrap;}
+</style>
