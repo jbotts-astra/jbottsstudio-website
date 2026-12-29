@@ -1,0 +1,32 @@
+TAP THEM ROCKS! IDLE MINING | JBOTTSSTUDIO
+Official press kit / Kit de prensa oficial
+
+Developer / Estudio: JBottsStudio
+Platform / Plataforma: Android (Google Play)
+Release / Lanzamiento: 25 December 2026
+Version / Versión: 1.1.2 (Build 50), 28 December 2026
+Price / Precio: Free / Gratis; optional rewarded ads, no forced ads / anuncios opcionales con recompensa, sin anuncios obligatorios
+Genre / Género: Idle mining, incremental, factory tycoon
+Age rating / Clasificación: ESRB Everyone, PEGI 3
+Languages / Idiomas: English, Spanish, Brazilian Portuguese, French, German, Italian, Turkish, Russian, Arabic, Hindi, Japanese, Korean, Simplified Chinese, Indonesian, Vietnamese. Some recently added interfaces may remain in English. / Algunas interfaces nuevas pueden estar en inglés.
+
+ENGLISH
+Tap Them Rocks! Idle Mining is a free Android incremental game. Break boulders, collect ores, upgrade your pickaxe and build a production chain through the mine, crusher and smelter. Hire crew, automate production and return to collect offline earnings. MineDown adds an endless manual excavation mode with a separate depth leaderboard. Play at your own pace, with no forced ads and optional rewarded ads.
+
+ESPAÑOL
+Tap Them Rocks! Idle Mining es un juego incremental gratuito para Android. Rompe rocas, recoge minerales, mejora tu pico y construye una cadena de producción que conecta la mina, la trituradora y la fundición. Contrata trabajadores, automatiza la producción y recoge las ganancias acumuladas mientras no juegas. MineDown añade un modo de excavación manual sin fin con una clasificación de profundidad independiente. Juega a tu ritmo, sin anuncios obligatorios y con anuncios opcionales con recompensa.
+
+STUDIO STORY / SOBRE EL DESARROLLO
+JBottsStudio’s first Google Play release was made by an independent developer using AI-assisted coding, art and music alongside hands-on design and playtesting. Screenshots depict actual gameplay.
+El primer juego de JBottsStudio publicado en Google Play fue creado por un desarrollador independiente con ayuda de IA en el código, el arte y la música, además de su propio diseño y pruebas de juego. Las capturas muestran el juego real.
+
+Official media / Recursos oficiales:
+Store / Tienda: https://play.google.com/store/apps/details?id=com.tapthemrocks.game
+Game / Juego: https://jbottsstudio.com/games/tap-them-rocks/
+Updates / Actualizaciones: https://jbottsstudio.com/games/tap-them-rocks/updates/
+Launch trailer / Tráiler: https://youtube.com/shorts/lTURp-r3NWk?si=FTuRK7bGDU5FQI1s
+Studio gameplay: https://www.youtube.com/shorts/EauwovAzSP0
+Channel / Canal: https://www.youtube.com/@JBottsStudio
+Contact / Contacto: jbottsstudio@gmail.com
+
+Assets: mine.jpg, crusher.jpg and smelter.jpg are official Google Play listing captures; minedown.png is a real gameplay capture from Build 48. Navigation can differ from the current version. Game and studio logos are supplied in PNG format. Credit JBottsStudio and retain original proportions for coverage.
