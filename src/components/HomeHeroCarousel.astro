@@ -9,34 +9,23 @@ import { url } from "../site";
     </div>
     <div class="feature-slide party-slide" role="group" aria-label="2 of 2: New Year's Domination Party" hidden inert>
       <section class="party-feature">
-        <div class="embers" aria-hidden="true"></div>
         <div class="party-content">
-          <div class="party-ribbon">SPECIAL EVENT <span>•</span> NEW YEAR'S EVE</div>
-          <div class="party-title-row">
-            <svg class="party-skull" viewBox="0 0 96 116" aria-hidden="true" focusable="false">
-              <path d="M48 4C50 25 68 16 69 41c10-9 7-22 9-27 16 25 19 40 9 64 7-5 7-10 9-13-2 33-16 48-48 48S2 96 2 76c4 5 7 8 12 9C2 58 16 37 21 30c-2 19 4 25 9 27C26 29 42 21 48 4Z" fill="#a51b05" stroke="#ff6a18" stroke-width="2"/>
-              <path d="M43 18c5 22 15 22 20 37 6-7 9-11 10-20 12 19 11 36 5 51-8 18-26 26-39 21-20-6-32-20-29-42 5 12 11 12 15 12-5-22 16-36 18-59Z" fill="#ef6414"/>
-              <path d="M35 41c-15 4-25 23-19 38l5 12 11 4 4 12h24l4-12 11-4 5-12c6-15-4-34-19-38-7-3-19-3-26 0Z" fill="#e8dfc6" stroke="#0c0c0c" stroke-width="2"/>
-              <path d="m23 66 22 5-6 13-15-1-6-8Zm50 0-22 5 6 13 15-1 6-8Z" fill="#121010"/>
-              <path d="M48 80 41 93h14Z" fill="#111"/>
-              <path d="M35 94v12m8-11v12m10-12v12m8-13v12" stroke="#181818" stroke-width="2"/>
-              <path d="m28 56 10-7m30 7-10-7" stroke="#fff9e5" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <h2>New Year's<br /><strong>Domination</strong><br />Party</h2>
-            <svg class="party-skull skull-right" viewBox="0 0 96 116" aria-hidden="true" focusable="false">
-              <path d="M48 4C50 25 68 16 69 41c10-9 7-22 9-27 16 25 19 40 9 64 7-5 7-10 9-13-2 33-16 48-48 48S2 96 2 76c4 5 7 8 12 9C2 58 16 37 21 30c-2 19 4 25 9 27C26 29 42 21 48 4Z" fill="#a51b05" stroke="#ff6a18" stroke-width="2"/>
-              <path d="M43 18c5 22 15 22 20 37 6-7 9-11 10-20 12 19 11 36 5 51-8 18-26 26-39 21-20-6-32-20-29-42 5 12 11 12 15 12-5-22 16-36 18-59Z" fill="#ef6414"/>
-              <path d="M35 41c-15 4-25 23-19 38l5 12 11 4 4 12h24l4-12 11-4 5-12c6-15-4-34-19-38-7-3-19-3-26 0Z" fill="#e8dfc6" stroke="#0c0c0c" stroke-width="2"/>
-              <path d="m23 66 22 5-6 13-15-1-6-8Zm50 0-22 5 6 13 15-1 6-8Z" fill="#121010"/>
-              <path d="M48 80 41 93h14Z" fill="#111"/>
-              <path d="M35 94v12m8-11v12m10-12v12m8-13v12" stroke="#181818" stroke-width="2"/>
-              <path d="m28 56 10-7m30 7-10-7" stroke="#fff9e5" stroke-width="3" stroke-linecap="round"/>
-            </svg>
+          <div class="stage-backdrop" aria-hidden="true">
+            <img class="party-stage" src={url("party/arena.webp")} alt="" decoding="async" />
+            <img class="party-stage" src={url("party/arena.webp")} alt="" decoding="async" />
           </div>
-          <div class="party-studio">WITH JBOTTSSTUDIO</div>
-          <div class="party-date"><time datetime="2027-01-01T02:00:00Z">DEC 31 · 9 PM EST</time></div>
-          <p>Count down to 2027 with a heavy-metal party, jukebox queue and The Mosh Pit chat.</p>
-          <a class="party-enter" href={url("party/")}>ENTER THE PARTY <span aria-hidden="true">→</span></a>
+          <p class="party-ribbon">New Year’s Eve <i></i> 2027</p>
+          <img class="party-ball" width="360" height="360" src={url("party/drop.webp")} alt="" />
+          <h2 aria-label="New Year's Domination Party with JBottsStudio">
+            <img width="704" height="214" src={url("party/domination.svg")} alt="Midnight Domination" />
+          </h2>
+          <p class="party-studio">New Year’s party with <strong>JBottsStudio</strong></p>
+          <time datetime="2027-01-01T02:00:00Z">Dec 31 <span> / </span> 9 PM EST</time>
+          <a class="party-enter" href={url("party/")}>Enter the party
+            <svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12H21M14 5L21 12L14 19" />
+            </svg>
+          </a>
         </div>
       </section>
     </div>
@@ -146,31 +135,64 @@ import { url } from "../site";
   .home-carousel-track::-webkit-scrollbar{display:none}
   .feature-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
   .feature-slide[hidden],.carousel-controls[hidden]{display:none!important}
-  .party-feature{position:relative;min-height:100%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 40%,#80231755 0%,transparent 58%),radial-gradient(ellipse at 12% 70%,#911a0b66,transparent 46%),radial-gradient(ellipse at 85% 5%,#76100b66,transparent 43%),#0c0909;border-bottom:1px solid #7f3324}
-  .embers{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px);opacity:.5}
-  .party-content{position:relative;display:grid;justify-items:center;text-align:center;width:min(100%,1000px);padding:clamp(26px,4vw,62px) 16px;font-family:Saira,"Trebuchet MS",sans-serif}
-  .party-ribbon{padding:5px 15px;color:#ffe0b0;font-size:clamp(10px,1vw,14px);font-weight:800;letter-spacing:.16em;border-top:2px ridge #d38c64;border-bottom:2px ridge #d38c64;background:linear-gradient(90deg,transparent,#861d13,transparent)}
-  .party-ribbon span{color:#ff6534;padding-inline:5px}
-  .party-title-row{display:grid;grid-template-columns:minmax(40px,126px) minmax(0,1fr) minmax(40px,126px);align-items:center;gap:clamp(4px,2vw,22px);width:min(100%,880px);margin:12px 0 4px}
-  .party-skull{width:100%;height:auto;filter:drop-shadow(0 0 15px #ff371a70)}
-  .skull-right{transform:scaleX(-1)}
-  .party-title-row h2{font:800 clamp(25px,5.6vw,66px)/.93 Saira,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;margin:0;color:#fff0dc;text-shadow:2px 3px #8f1205,0 0 16px #f64f27}
-  .party-title-row strong{color:#ffa64f;font-size:1.12em}
-  .party-studio{font-size:clamp(12px,1.5vw,20px);font-weight:800;letter-spacing:.18em;color:#f8c28e}
-  .party-date{border:3px inset #9a9a9a;margin:16px 0 0;padding:9px 16px;color:#84ff5c;background:#030602;text-shadow:0 0 9px #69ff36;font:700 clamp(15px,2vw,25px) "Courier New",monospace;letter-spacing:.035em}
-  .party-content p{font-size:clamp(15px,1.6vw,19px);line-height:1.45;margin:12px 0;color:#e1d8d1;max-width:40ch}
-  .party-enter{display:flex;gap:16px;align-items:center;justify-content:center;padding:11px 24px;background:linear-gradient(#ae4927,#71150b);border:3px outset #e6a080;color:#fff5e8;font-size:clamp(15px,1.7vw,19px);font-weight:800;text-decoration:none;letter-spacing:.07em;min-height:48px}
-  .party-enter:hover{background:#be4920;color:white}.party-enter:active{border-style:inset}
+  .party-feature {
+    position:relative; isolation:isolate; min-height:100%; display:grid; place-items:center;
+    overflow:hidden; background:#060405; border-bottom:1px solid #49222a;
+  }
+  .stage-backdrop {position:absolute;inset:0;z-index:-1}
+  .party-stage + .party-stage{display:none}
+  .party-stage {
+    position:absolute; inset:0; z-index:-1; width:100%; height:100%; max-width:2000px;
+    margin:auto; mask-image:linear-gradient(90deg,transparent,black 4% 96%,transparent);
+  }
+  .party-content {
+    text-align:center; padding:clamp(20px,2.3vw,42px) 12px; width:100%; min-width:0;
+    display:grid; justify-items:center; color:white; text-shadow:0 2px 7px #000;
+  }
+  .party-ribbon,.party-enter,time {
+    font:800 clamp(12px,1.1vw,18px)/1.4 Saira,Arial,sans-serif; text-transform:uppercase;
+    letter-spacing:.12em; display:flex; align-items:center; justify-content:center; gap:12px;
+  }
+  .party-ribbon {letter-spacing:.26em; font-size:clamp(11px,1vw,16px)}
+  .party-ribbon i{width:6px;height:6px;transform:rotate(45deg);background:#ff283b}
+  .party-ball{width:clamp(82px,8vw,138px);margin:14px auto;filter:drop-shadow(0 0 18px #ff001999)}
+  .party-content h2{width:min(55%,640px);margin:0;filter:drop-shadow(0 4px 7px #000)}
+  .party-studio{font-size:clamp(15px,1.45vw,22px);line-height:1.4;margin:8px 0 18px}
+  time{color:#fff;font-size:clamp(14px,1.4vw,21px);letter-spacing:.1em}
+  time span{color:#ff3947}
+  .party-enter{
+    margin-top:18px;gap:20px;padding:13px 26px;min-height:52px;font-size:16px;
+    background:linear-gradient(#e92534,#aa0618);border:1px solid #ff5964;letter-spacing:.05em;
+    box-shadow:0 5px 24px #51000a99,inset 0 1px #ffffff26;border-radius:8px;
+  }
+  .party-enter:hover{background:#ec1829;color:#fff;transform:translateY(-2px)}
+  @media(min-width:761px) and (max-width:1300px){
+    .party-content{padding-block:16px}
+    .party-ball{margin:8px auto}
+    .party-studio{margin:6px 0 12px}
+    .party-enter{margin-top:12px}
+    .party-stage{height:min(100%,49vw);mask-image:linear-gradient(transparent,#000 6% 90%,transparent)}
+  }
+  @media(max-width:760px){
+    .party-feature{background:radial-gradient(ellipse at 50% 40%,#380409,#060405 70%)}
+    .party-stage{top:0;bottom:auto;height:min(79vw,465px);width:192%;left:-13%;max-width:none;margin:0;
+      mask-image:linear-gradient(90deg,#000 19%,transparent 36%)}
+    .party-stage + .party-stage{display:block;left:auto;right:-13%;transform:scaleX(-1)}
+    .stage-backdrop{top:clamp(-88px,-10vw,-32px);bottom:auto;overflow:hidden;height:min(79vw,465px);
+      mask-image:linear-gradient(transparent,#000 14% 87%,transparent)}
+    .party-content{position:relative;padding-block:26px}
+    .party-content h2{width:min(94%,490px)}
+    .party-ball{width:clamp(104px,32vw,192px);margin:26px auto 30px}
+    .party-studio{margin:12px 0 24px}
+    .party-enter{width:min(90%,320px)}
+  }
   .carousel-controls{background:#0c0a09;border-bottom:1px solid #34302b;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 12px;width:100%;position:relative;min-height:44px}
   .carousel-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;color:#ead2b3;background:transparent;border:1px solid transparent;cursor:pointer;font:700 20px/1 Arial,sans-serif;padding:0}
   .carousel-controls button:hover{border-color:#dca55b;color:#fff}.carousel-controls button:focus-visible,.party-enter:focus-visible{outline:2px solid #ffca70;outline-offset:2px}
   .carousel-dots{display:flex;gap:0;align-items:center}
   .carousel-controls .slide-dot span{width:9px;height:9px;border-radius:50%;border:1px solid #aa9275;background:#3a2f27}.carousel-controls .slide-dot.active span{width:21px;border-radius:7px;background:#ffb44f;box-shadow:0 0 9px #f88d2b80}
-  .carousel-controls .slide-autoplay{position:absolute;right:8px;font-size:14px;opacity:.85}
-  @media(max-width:420px){
-    .party-content{padding-inline:8px}.party-title-row{grid-template-columns:minmax(28px,52px) minmax(0,1fr) minmax(28px,52px)}
-    .party-title-row h2{font-size:clamp(30px,8.5vw,42px)}.party-studio{font-size:11px}
-    .party-ribbon{letter-spacing:.09em;padding-inline:5px}.party-content p{max-width:31ch}
-  }
-  @media(prefers-reduced-motion:reduce){.party-skull{filter:none}}
+  .carousel-controls .slide-autoplay{position:absolute;right:8px;font-size:0;opacity:.85}
+  .slide-autoplay:before{content:"";width:5px;height:13px;border-inline:3px solid currentColor}
+  .slide-autoplay[aria-label^="Resume"]:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid currentColor}
+  @media(prefers-reduced-motion:reduce){.party-enter:hover{transform:none}}
 </style>
