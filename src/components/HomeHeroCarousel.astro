@@ -1,0 +1,176 @@
+---
+import Hero from "./Hero.astro";
+import { url } from "../site";
+---
+<div class="home-carousel" aria-label="Featured at JBottsStudio" aria-roledescription="carousel">
+  <div class="home-carousel-track" tabindex="-1">
+    <div class="feature-slide game-slide" role="group" aria-label="1 of 2: Tap Them Rocks">
+      <Hero />
+    </div>
+    <div class="feature-slide party-slide" role="group" aria-label="2 of 2: New Year's Domination Party" hidden inert>
+      <section class="party-feature">
+        <div class="embers" aria-hidden="true"></div>
+        <div class="party-content">
+          <div class="party-ribbon">SPECIAL EVENT <span>•</span> NEW YEAR'S EVE</div>
+          <div class="party-title-row">
+            <svg class="party-skull" viewBox="0 0 96 116" aria-hidden="true" focusable="false">
+              <path d="M48 4C50 25 68 16 69 41c10-9 7-22 9-27 16 25 19 40 9 64 7-5 7-10 9-13-2 33-16 48-48 48S2 96 2 76c4 5 7 8 12 9C2 58 16 37 21 30c-2 19 4 25 9 27C26 29 42 21 48 4Z" fill="#a51b05" stroke="#ff6a18" stroke-width="2"/>
+              <path d="M43 18c5 22 15 22 20 37 6-7 9-11 10-20 12 19 11 36 5 51-8 18-26 26-39 21-20-6-32-20-29-42 5 12 11 12 15 12-5-22 16-36 18-59Z" fill="#ef6414"/>
+              <path d="M35 41c-15 4-25 23-19 38l5 12 11 4 4 12h24l4-12 11-4 5-12c6-15-4-34-19-38-7-3-19-3-26 0Z" fill="#e8dfc6" stroke="#0c0c0c" stroke-width="2"/>
+              <path d="m23 66 22 5-6 13-15-1-6-8Zm50 0-22 5 6 13 15-1 6-8Z" fill="#121010"/>
+              <path d="M48 80 41 93h14Z" fill="#111"/>
+              <path d="M35 94v12m8-11v12m10-12v12m8-13v12" stroke="#181818" stroke-width="2"/>
+              <path d="m28 56 10-7m30 7-10-7" stroke="#fff9e5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h2>New Year's<br /><strong>Domination</strong><br />Party</h2>
+            <svg class="party-skull skull-right" viewBox="0 0 96 116" aria-hidden="true" focusable="false">
+              <path d="M48 4C50 25 68 16 69 41c10-9 7-22 9-27 16 25 19 40 9 64 7-5 7-10 9-13-2 33-16 48-48 48S2 96 2 76c4 5 7 8 12 9C2 58 16 37 21 30c-2 19 4 25 9 27C26 29 42 21 48 4Z" fill="#a51b05" stroke="#ff6a18" stroke-width="2"/>
+              <path d="M43 18c5 22 15 22 20 37 6-7 9-11 10-20 12 19 11 36 5 51-8 18-26 26-39 21-20-6-32-20-29-42 5 12 11 12 15 12-5-22 16-36 18-59Z" fill="#ef6414"/>
+              <path d="M35 41c-15 4-25 23-19 38l5 12 11 4 4 12h24l4-12 11-4 5-12c6-15-4-34-19-38-7-3-19-3-26 0Z" fill="#e8dfc6" stroke="#0c0c0c" stroke-width="2"/>
+              <path d="m23 66 22 5-6 13-15-1-6-8Zm50 0-22 5 6 13 15-1 6-8Z" fill="#121010"/>
+              <path d="M48 80 41 93h14Z" fill="#111"/>
+              <path d="M35 94v12m8-11v12m10-12v12m8-13v12" stroke="#181818" stroke-width="2"/>
+              <path d="m28 56 10-7m30 7-10-7" stroke="#fff9e5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="party-studio">WITH JBOTTSSTUDIO</div>
+          <div class="party-date"><time datetime="2027-01-01T02:00:00Z">DEC 31 · 9 PM EST</time></div>
+          <p>Count down to 2027 with a heavy-metal party, jukebox queue and The Mosh Pit chat.</p>
+          <a class="party-enter" href={url("party/")}>ENTER THE PARTY <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="carousel-controls" hidden aria-label="Feature slides">
+    <button class="slide-arrow" type="button" data-direction="-1" aria-label="Previous feature">‹</button>
+    <div class="carousel-dots" role="group" aria-label="Choose feature">
+      <button class="slide-dot active" type="button" data-slide="0" aria-label="Tap Them Rocks" aria-pressed="true"><span></span></button>
+      <button class="slide-dot" type="button" data-slide="1" aria-label="New Year's Domination Party" aria-pressed="false"><span></span></button>
+    </div>
+    <button class="slide-arrow" type="button" data-direction="1" aria-label="Next feature">›</button>
+    <button class="slide-autoplay" type="button" aria-label="Pause automatic rotation">Ⅱ</button>
+  </div>
+</div>
+<script>
+  // The party is visible through Jan 1, 2027 Eastern Time only. At Jan 2 00:00 EST
+  // (05:00 UTC) the first game slide returns to its unchanged standalone presentation.
+  const PARTY_EXPIRES = Date.parse("2027-01-02T05:00:00Z");
+  const ROTATE_MS = 8500;
+  for (const carousel of document.querySelectorAll<HTMLElement>(".home-carousel")) {
+    const track = carousel.querySelector<HTMLElement>(".home-carousel-track")!;
+    const party = carousel.querySelector<HTMLElement>(".party-slide")!;
+    const gameSlide = carousel.querySelector<HTMLElement>(".game-slide")!;
+    const controls = carousel.querySelector<HTMLElement>(".carousel-controls")!;
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>(".feature-slide"));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>(".slide-dot"));
+    const pause = carousel.querySelector<HTMLButtonElement>(".slide-autoplay")!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 0, timer: ReturnType<typeof setInterval> | null = null;
+    let enabled = false, paused = reduce.matches, hovering = false, focused = false, touched = false;
+    let lastManual = 0;
+    function update(index: number) {
+      active = index;
+      for (const [i, dot] of dots.entries()) {
+        dot.classList.toggle("active", i === index);
+        dot.setAttribute("aria-pressed", String(i === index));
+      }
+      for (const [i, slide] of slides.entries()) {
+        // Never hide an element carrying keyboard focus. Focused carousels don't rotate.
+        slide.inert = i !== index && !slide.contains(document.activeElement);
+      }
+    }
+    function show(index: number, manual = false) {
+      if (!enabled) return;
+      if (manual) lastManual = Date.now();
+      const next = (index + slides.length) % slides.length;
+      track.scrollTo({left:next * track.clientWidth, behavior:reduce.matches?"instant":"smooth"});
+      update(next);
+    }
+    function expire() {
+      if (!enabled && !party.hidden) return;
+      enabled = false;
+      if (timer !== null) clearInterval(timer);
+      timer = null;
+      track.scrollTo({left:0,behavior:"instant"});
+      party.hidden = true;
+      party.inert = true;
+      gameSlide.inert = false;
+      controls.hidden = true;
+      carousel.classList.remove("carousel-enabled");
+      update(0);
+    }
+    function setPause(value: boolean) {
+      paused = value;
+      pause.textContent = paused ? "▶︎" : "Ⅱ";
+      pause.setAttribute("aria-label",paused ? "Resume automatic rotation" : "Pause automatic rotation");
+    }
+    if (Date.now() >= PARTY_EXPIRES) {
+      expire();
+      continue;
+    }
+    enabled = true;
+    party.hidden = false;
+    controls.hidden = false;
+    carousel.classList.add("carousel-enabled");
+    update(0);
+    setPause(paused);
+    carousel.querySelectorAll<HTMLButtonElement>("button[data-direction]").forEach(button => button.addEventListener("click",()=>{
+      show(active + Number(button.dataset.direction),true);
+    }));
+    dots.forEach((dot,i)=>dot.addEventListener("click",()=>show(i,true)));
+    pause.addEventListener("click",()=>setPause(!paused));
+    carousel.addEventListener("pointerenter",()=>hovering=true);
+    carousel.addEventListener("pointerleave",()=>hovering=false);
+    carousel.addEventListener("focusin",()=>focused=true);
+    carousel.addEventListener("focusout",event=>{if(!carousel.contains(event.relatedTarget as Node))focused=false});
+    carousel.addEventListener("touchstart",()=>{lastManual=Date.now();touched=true},{passive:true});
+    carousel.addEventListener("touchend",()=>{touched=false;lastManual=Date.now()},{passive:true});
+    carousel.addEventListener("touchcancel",()=>touched=false,{passive:true});
+    track.addEventListener("scroll",()=>{
+      const index=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+      if(index>=0&&index<slides.length&&index!==active) update(index);
+    },{passive:true});
+    window.addEventListener("resize",()=>{if(enabled)track.scrollTo({left:active*track.clientWidth,behavior:"instant"})});
+    reduce.addEventListener("change",event=>setPause(event.matches));
+    timer=setInterval(()=>{
+      if(Date.now()>=PARTY_EXPIRES){expire();return}
+      if(!paused&&!hovering&&!focused&&!touched&&!document.hidden&&Date.now()-lastManual>ROTATE_MS)show(active+1);
+    },ROTATE_MS);
+    document.addEventListener("visibilitychange",()=>{if(Date.now()>=PARTY_EXPIRES)expire()});
+  }
+</script>
+<style>
+  .home-carousel{position:relative;width:100%;min-width:0}
+  .home-carousel-track{display:flex;width:100%;overflow:hidden;min-width:0;align-items:stretch}
+  .carousel-enabled .home-carousel-track{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .home-carousel-track::-webkit-scrollbar{display:none}
+  .feature-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .feature-slide[hidden],.carousel-controls[hidden]{display:none!important}
+  .party-feature{position:relative;min-height:100%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 40%,#80231755 0%,transparent 58%),radial-gradient(ellipse at 12% 70%,#911a0b66,transparent 46%),radial-gradient(ellipse at 85% 5%,#76100b66,transparent 43%),#0c0909;border-bottom:1px solid #7f3324}
+  .embers{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px);opacity:.5}
+  .party-content{position:relative;display:grid;justify-items:center;text-align:center;width:min(100%,1000px);padding:clamp(26px,4vw,62px) 16px;font-family:Saira,"Trebuchet MS",sans-serif}
+  .party-ribbon{padding:5px 15px;color:#ffe0b0;font-size:clamp(10px,1vw,14px);font-weight:800;letter-spacing:.16em;border-top:2px ridge #d38c64;border-bottom:2px ridge #d38c64;background:linear-gradient(90deg,transparent,#861d13,transparent)}
+  .party-ribbon span{color:#ff6534;padding-inline:5px}
+  .party-title-row{display:grid;grid-template-columns:minmax(40px,126px) minmax(0,1fr) minmax(40px,126px);align-items:center;gap:clamp(4px,2vw,22px);width:min(100%,880px);margin:12px 0 4px}
+  .party-skull{width:100%;height:auto;filter:drop-shadow(0 0 15px #ff371a70)}
+  .skull-right{transform:scaleX(-1)}
+  .party-title-row h2{font:800 clamp(25px,5.6vw,66px)/.93 Saira,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;margin:0;color:#fff0dc;text-shadow:2px 3px #8f1205,0 0 16px #f64f27}
+  .party-title-row strong{color:#ffa64f;font-size:1.12em}
+  .party-studio{font-size:clamp(12px,1.5vw,20px);font-weight:800;letter-spacing:.18em;color:#f8c28e}
+  .party-date{border:3px inset #9a9a9a;margin:16px 0 0;padding:9px 16px;color:#84ff5c;background:#030602;text-shadow:0 0 9px #69ff36;font:700 clamp(15px,2vw,25px) "Courier New",monospace;letter-spacing:.035em}
+  .party-content p{font-size:clamp(15px,1.6vw,19px);line-height:1.45;margin:12px 0;color:#e1d8d1;max-width:40ch}
+  .party-enter{display:flex;gap:16px;align-items:center;justify-content:center;padding:11px 24px;background:linear-gradient(#ae4927,#71150b);border:3px outset #e6a080;color:#fff5e8;font-size:clamp(15px,1.7vw,19px);font-weight:800;text-decoration:none;letter-spacing:.07em;min-height:48px}
+  .party-enter:hover{background:#be4920;color:white}.party-enter:active{border-style:inset}
+  .carousel-controls{background:#0c0a09;border-bottom:1px solid #34302b;display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 12px;width:100%;position:relative;min-height:44px}
+  .carousel-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;color:#ead2b3;background:transparent;border:1px solid transparent;cursor:pointer;font:700 20px/1 Arial,sans-serif;padding:0}
+  .carousel-controls button:hover{border-color:#dca55b;color:#fff}.carousel-controls button:focus-visible,.party-enter:focus-visible{outline:2px solid #ffca70;outline-offset:2px}
+  .carousel-dots{display:flex;gap:0;align-items:center}
+  .carousel-controls .slide-dot span{width:9px;height:9px;border-radius:50%;border:1px solid #aa9275;background:#3a2f27}.carousel-controls .slide-dot.active span{width:21px;border-radius:7px;background:#ffb44f;box-shadow:0 0 9px #f88d2b80}
+  .carousel-controls .slide-autoplay{position:absolute;right:8px;font-size:14px;opacity:.85}
+  @media(max-width:420px){
+    .party-content{padding-inline:8px}.party-title-row{grid-template-columns:minmax(28px,52px) minmax(0,1fr) minmax(28px,52px)}
+    .party-title-row h2{font-size:clamp(30px,8.5vw,42px)}.party-studio{font-size:11px}
+    .party-ribbon{letter-spacing:.09em;padding-inline:5px}.party-content p{max-width:31ch}
+  }
+  @media(prefers-reduced-motion:reduce){.party-skull{filter:none}}
+</style>
