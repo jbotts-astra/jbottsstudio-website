@@ -63,7 +63,7 @@ async function advance(){if(!state.queue.length)return;if(state.index+1>=state.q
 async function move(i,j){if(busy||j<0||j>=state.queue.length)return;const q=state.queue.slice();[q[i],q[j]]=[q[j],q[i]];let index=state.index===i?j:state.index===j?i:state.index;await patch({queue:q,index})}
 async function remove(i){if(!host||busy)return;const q=state.queue.filter((_,j)=>i!==j);let index=state.index-(i<state.index?1:0),same=i===state.index;index=Math.max(0,Math.min(q.length-1,index));if(same&&!state.override)videoLoaded=null;await patch({queue:q,index,...(same&&!state.override?{position:0,playing:!!(q.length&&state.playing)}:{})})}
 $('unlock').onclick=async()=>{token=$('key').value.trim();$('key').value='';if(!token)return;const ok=await patch({});if(ok){setHost(true);say('Host unlocked. Enable player to begin.')}else token=''};
-$('lock').onclick=()=>{setHost(false);say('Host locked; guests cannot control playback.')};
+$('lock').onclick=async()=>{if(ready&&state?.playing){player.pauseVideo();await patch({playing:false,position:player.getCurrentTime()},{quiet:true})}setHost(false);say('Host locked; guests cannot control playback.')};
 $('enable').onclick=enable;
 $('play').onclick=async()=>{if(!ready)return say('Enable the YouTube player first.',true);if(!selection(state))return say('Add a track first.',true);player.playVideo();userStarted=true;await patch({playing:true,position:player.getCurrentTime()||0})};
 $('pause').onclick=async()=>{if(ready)player.pauseVideo();await patch({playing:false,position:ready?player.getCurrentTime():state.position})};
