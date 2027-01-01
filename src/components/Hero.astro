@@ -38,15 +38,18 @@ const playBadge = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoYAAAD6CAMAAAA
         <a class="play-badge" href={taggedPlayStore} data-play-badge={detail ? "game" : "homepage"} aria-label="Get Tap Them Rocks on Google Play">
           <img src={playBadge} width="646" height="250" alt="Get it on Google Play" decoding="async" />
         </a>
+        <a class="hero-demo" href={url(game + "demo/")}>
+          <span class="action-icon" aria-hidden="true"><svg width="25" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4v16l13-8z"/></svg></span>
+          <span class="action-copy"><strong>Play free demo</strong><small>5 minutes · No download</small></span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
         <a class="hero-secondary" href={detail ? url(historyPath) : url(game)}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM10 9l-3 3 3 3m4-6 3 3-3 3"/></svg>
-          <span>{detail ? "Patch notes" : "Explore game"}</span>
-          <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          <span class="action-icon" aria-hidden="true"><svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18v12H3zM10 9l-3 3 3 3m4-6 3 3-3 3"/></svg></span>
+          <span class="action-copy"><strong>{detail ? "Patch notes" : "View game"}</strong><small>{detail ? "See what's new" : "Explore the mine"}</small></span>
         </a>
         <a class="hero-secondary" href={trailer}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
-          <span>Watch trailer</span>
-          <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          <span class="action-icon" aria-hidden="true"><svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="action-copy"><strong>Watch trailer</strong><small>See it in action</small></span>
         </a>
       </div>
     </div>
@@ -86,38 +89,34 @@ const playBadge = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoYAAAD6CAMAAAA
     filter: none;
     transition: none;
   }
-  .hero-secondary {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 8px 10px;
-    border: 1px solid #ca9b5e85;
-    border-radius: 9px;
-    background: linear-gradient(180deg,#2e211bd9,#15100ed9);
-    color: #f9ead8;
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: inset 0 1px #ffffff12, 0 6px 18px #0003;
+  .hero-demo, .hero-secondary {
+    min-width:0; display:flex; align-items:center; text-align:left; gap:10px;
+    position:relative; overflow:hidden; min-height:64px; border-radius:12px;
+    border:1px solid #73543b; background:linear-gradient(155deg,#382819,#171212 75%);
+    padding:12px; color:#fff1d9; box-shadow:inset 0 1px #ffffff14,0 7px 18px #0004;
+    transition:transform .2s,border-color .2s,background .2s;
   }
-  .hero-secondary svg { flex: 0 0 auto; color: #ffbf60; }
-  .hero-secondary .chevron { margin-left: auto; color: #e8c28a; }
-  .hero-secondary:hover {
-    border-color: #ffb52b;
-    background: #38291b;
-    color: #fff3d8;
-    transform: translateY(-2px);
+  .hero-demo { grid-column:1/-1; padding:12px 15px; min-height:68px;
+    background:linear-gradient(120deg,#ffcd66,#e69a27); color:#201408;
+    border-color:#ffe1a2; box-shadow:inset 0 1px #fff7,0 8px 25px #a65b204a; }
+  .action-icon { display:grid; place-items:center; flex:0 0 38px; height:38px;
+    color:#ffca72; border:1px solid #8d6842; background:#17100e; border-radius:9px; }
+  .hero-demo .action-icon { background:#39230e;color:#ffd580;border-color:#39230e; }
+  .action-copy { min-width:0;display:grid;gap:4px; }
+  .action-copy strong { font-size:14px;line-height:1.2;letter-spacing:.01em; }
+  .hero-demo .action-copy strong { font-size:17px; }
+  .action-copy small { display:block; color:#c9b39e;font-size:11px;letter-spacing:0;text-transform:none;line-height:1.25; }
+  .hero-demo .action-copy small { color:#513912;font-weight:700; }
+  .action-arrow { margin-left:auto; font-size:24px; line-height:1; }
+  .hero-demo:hover { color:#201408;background:#ffda87;transform:translateY(-2px); }
+  .hero-secondary:hover { color:#fff5dc;border-color:#ffb52b;transform:translateY(-2px); }
+  @media(max-width:420px) {
+    .hero-actions {gap:8px;}
+    .hero-secondary {padding:10px 8px; gap:7px;}
+    .hero-secondary .action-icon {flex-basis:30px;height:30px;border-radius:7px;}
+    .hero-secondary .action-icon svg {width:17px;}
+    .hero-secondary .action-copy strong {font-size:12px;}
+    .hero-secondary .action-copy small {font-size:10px;}
   }
-  @media(max-width: 420px) {
-    .hero-actions { gap: 8px; }
-    .hero-secondary { font-size: 12px; padding-inline: 9px; gap: 6px; }
-    .hero-secondary svg { width: 16px; height: 16px; }
-    .hero-secondary .chevron { width: 11px; height: 11px; }
-  }
-  @media(max-width: 340px) {
-    .hero-secondary .chevron { display: none; }
-  }
+  @media(prefers-reduced-motion:reduce) { .hero-demo,.hero-secondary {transition:none;} }
 </style>

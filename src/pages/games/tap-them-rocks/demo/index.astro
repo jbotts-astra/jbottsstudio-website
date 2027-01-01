@@ -1,0 +1,38 @@
+---
+import Layout from "../../../../layouts/BaseLayout.astro";
+import { url, game, playStore } from "../../../../site";
+const demoBuild = url("ttr-demo/index.html");
+const demoStore = playStore + "&referrer=" + encodeURIComponent("utm_source=website&utm_medium=playable&utm_campaign=ttr_demo");
+---
+<Layout title="Play Tap Them Rocks! Free Demo" description="Try five minutes of Tap Them Rocks! Idle Mining in your browser. Mine rocks and run the Crusher. Get the full game for free on Android.">
+  <section class="wrap demo-stage">
+    <div class="demo-heading"><a href={url(game)} class="back-link">← Back to game</a><span>Free playable demo</span></div>
+    <div class="demo-grid">
+      <div class="console">
+        <div class="console-top"><span class="indicator"></span><span>TAP THEM ROCKS!</span><span class="console-label">DEMO</span></div>
+        <iframe src={demoBuild} title="Tap Them Rocks browser demo" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div class="console-bottom"><span>5 minutes of play</span><a href={demoBuild} target="_blank" rel="noopener">Open full screen ↗</a></div>
+      </div>
+      <div class="demo-copy"><p class="kicker">Start your mining operation</p><h1>Break it.<br/>Crush it.<br/>Build it.</h1><p>Try actual early-game mining and the Crusher. Tap or hold rocks, upgrade equipment and watch your operation come to life.</p><a href={demoStore} class="store-link">Get the full game on Google Play <span aria-hidden="true">↗</span></a><p class="fine-print">Free on Android. No demo ads or sign-up. Your demo starts fresh and progress does not transfer to the full game.</p></div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .demo-stage {padding-block:22px 48px;width:min(94%,1150px);}
+  .demo-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;color:#d6b17b;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;}
+  .back-link {color:#ffcf83;}
+  .demo-grid {display:grid;grid-template-columns:minmax(300px,450px) 1fr;gap:clamp(24px,6vw,85px);align-items:center;justify-content:center;}
+  .console {border:1px solid #714f30;border-radius:17px;overflow:hidden;box-shadow:0 16px 45px #0009;background:linear-gradient(180deg,#271c13,#161313);}
+  .console-top,.console-bottom {display:flex;align-items:center;gap:9px;padding:11px 13px;font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#f2dcc4;}
+  .console-label {margin-left:auto;color:#ffc86c;}
+  .indicator {width:8px;height:8px;border-radius:50%;background:#ffc05e;box-shadow:0 0 8px #ffc05e;}
+  iframe {display:block;width:100%;height:clamp(560px,77dvh,780px);border:0;background:#0b0b0b;}
+  .console-bottom {justify-content:space-between;letter-spacing:0;text-transform:none;}
+  .console-bottom a {color:#ffca71;}
+  .demo-copy {padding:5px;}
+  .demo-copy h1 {font-size:clamp(40px,7vw,80px);color:#f7d8a3;}
+  .store-link {display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ecaa43;border:1px solid #ffe0a0;border-radius:10px;color:#211407;font-weight:800;padding:15px;max-width:420px;}
+  .store-link:hover {color:#211407;background:#ffd382;}
+  .fine-print {font-size:13px;line-height:1.5;}
+  @media(max-width:760px){.demo-grid{grid-template-columns:1fr;gap:28px;}.demo-stage{width:100%;padding:9px 8px 28px;}.demo-heading{padding-inline:8px;margin-bottom:9px;}.demo-copy{padding:12px;}.console{border-radius:11px;} iframe{height:clamp(552px,76dvh,750px);} .console-top{padding:8px 11px;}}
+</style>
