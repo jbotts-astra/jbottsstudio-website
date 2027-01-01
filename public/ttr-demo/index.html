@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Tap Them Rocks! Mine & Smelt! Break rock, smelt bars, grow your mine." />
+    <title>Tap Them Rocks! — Website Demo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315171b'/%3E%3Cpath d='M12 40l10-18 12 6 10-14 8 26z' fill='%238b857a'/%3E%3Cpath d='M22 22l12 6-6 10z' fill='%23f2b705'/%3E%3Cpath d='M10 48h44' stroke='%23f2b705' stroke-width='5'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CL5_9G4N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5DRFHp-.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="game"></div>
+      <div id="flash"></div>
+      <header id="topbar">
+        <button id="btn-back" class="round-btn" aria-label="Operations hub"></button>
+        <div class="titles">
+          <div id="screen-title">MINE</div>
+          <div id="screen-sub"></div>
+        </div>
+        <div id="cashbox" aria-live="polite">
+          <div id="cash">$100</div>
+          <div id="income">+$0/s</div>
+        </div>
+      </header>
+      <div id="overlay"></div>
+      <button id="upgrade-launch" type="button" aria-expanded="false" aria-controls="upgrades" hidden></button>
+      <section id="upgrades" class="hidden" role="dialog" aria-labelledby="up-title">
+        <header class="up-room-head">
+          <div><small id="up-kicker"></small><h2 id="up-title"></h2></div>
+          <button id="up-close" type="button" aria-label="Close upgrades">×</button>
+        </header>
+        <div class="up-head">
+          <span id="up-context"></span>
+          <div id="buymode" class="seg" role="group" aria-label="Buy amount"></div>
+        </div>
+        <div id="up-strip" class="strip"></div>
+      </section>
+      <nav id="tabs"></nav>
+      <div id="toasts"></div>
+      <div id="modal-root"></div>
+      <div id="boot"><div class="boot-msg" role="alert"></div></div>
+    </div>
+  </body>
+</html>

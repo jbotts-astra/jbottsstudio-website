@@ -1,41 +1,47 @@
 ---
 import Layout from "../../../layouts/BaseLayout.astro";
 import Hero from "../../../components/Hero.astro";
-import { art, url, historyPath } from "../../../site";
+import { url, historyPath } from "../../../site";
+const media = (name: string) => url("press/tap-them-rocks/media/" + name);
 const rooms = [
   [
-    "mine",
+    "mine.jpg",
     "Mine",
     "Tap or drag to break boulders. Hire workers and send drones to keep the ore coming.",
   ],
   [
-    "crusher",
+    "crusher.jpg",
     "Crusher",
     "Watch the pieces tumble into the rollers. Upgrade your machinery to keep up with the crew.",
   ],
   [
-    "hub",
-    "Operations Hub",
-    "Check work orders, visit the Ore Market and claim daily rewards between shifts.",
+    "smelter.jpg",
+    "Smelter",
+    "Turn crushed ore into valuable refined metal. Upgrade the furnace to build your industrial operation.",
   ],
+  ["minedown.png", "MineDown", "Dig endlessly with your upgraded pickaxe and chase new depth records."],
 ];
 ---
 
 <Layout title="Tap Them Rocks! Idle Mining" description="Tap Them Rocks! Idle Mining is a free Android idle mining game from JBottsStudio, publicly released on Google Play December 25, 2026. No beta enrollment or tester group required. Mine, crush, smelt, automate and explore MineDown.">
   <Hero detail />
-  <section class="wrap pad">
+  <section class="wrap demo-feature" aria-labelledby="demo-feature-title">
+    <div class="demo-visual"><img loading="lazy" src={media("mine.jpg")} alt="Actual Tap Them Rocks mining gameplay" /><span>LIVE GAMEPLAY PREVIEW</span></div>
+    <div class="demo-feature-copy"><p class="kicker">Playable browser demo</p><h2 id="demo-feature-title">Your first shift starts here.</h2><p>Break rocks, upgrade your tools and watch ore roll into the Crusher. Try the real opening gameplay for five minutes, free and right in your browser.</p><a href={url("games/tap-them-rocks/demo/")} class="demo-launch"><span aria-hidden="true">▶</span> Start mining <span aria-hidden="true">→</span></a><small>No download · No ads · Demo progress does not transfer</small></div>
+  </section>
+  <section class="wrap pad game-details">
     <p class="kicker">Gameplay · Android</p>
     <h2>Inside the mine</h2>
     <p>Tap Them Rocks! Idle Mining is publicly released and free to download on Google Play. No tester group or beta enrollment is required. The latest update introduces <a href={url("games/tap-them-rocks/updates/minedown/")}>MineDown</a>, an endless underground excavation mode.</p>
     <div class="gallery">
       {rooms.map(([img, name, copy]) => (
-        <div>
+        <article class="room-card">
           <button aria-label={"Enlarge " + name}>
-            <img src={art(img)} alt={name + " gameplay"} />
+            <img loading="lazy" src={media(img)} alt={name + " gameplay"} />
+            <span class="expand" aria-hidden="true">↗</span>
           </button>
-          <h3>{name}</h3>
-          <p>{copy}</p>
-        </div>
+          <div class="room-copy"><h3>{name}</h3><p>{copy}</p></div>
+        </article>
       ))}
     </div>
     <dialog>
@@ -49,6 +55,26 @@ const rooms = [
     </div>
   </section>
 </Layout>
+<style>
+  .demo-feature { margin-top:clamp(32px,5vw,64px); display:grid;grid-template-columns: minmax(160px,.7fr) 1.3fr;gap:clamp(22px,5vw,64px);align-items:center; padding:clamp(16px,4vw,44px);border:1px solid #65472b;border-radius:18px;background:radial-gradient(ellipse at 0% 100%,#563719,#171311 60%);overflow:hidden; }
+  .demo-visual {position:relative;display:grid;place-items:center;background:#17100d;border:1px solid #74512d;border-radius:14px;padding:12px;min-height:230px;overflow:hidden;}
+  .demo-visual img { width:min(100%,240px);height:auto;border-radius:8px;box-shadow:0 10px 25px #0009; }
+  .demo-visual span { position:absolute;bottom:22px;padding:7px 12px;background:#0c0907e6;color:#ffc767;font-size:10px;letter-spacing:.12em;font-weight:bold;border-radius:6px; }
+  .demo-feature-copy h2 {font-size:clamp(33px,4vw,58px);}
+  .demo-launch { display:flex;justify-content:space-between;align-items:center;gap:10px;width:min(100%,300px);padding:14px 16px;background:linear-gradient(120deg,#ffcf76,#e69a27);color:#1b1209;border:1px solid #ffe1a0;border-radius:10px;font-weight:800; }
+  .demo-launch:hover {background:#ffda87;color:#1b1209;}
+  .demo-feature-copy small {display:block;margin-top:12px;font-size:11px;line-height:1.6;text-transform:none;letter-spacing:.01em;}
+  .game-details .gallery { grid-template-columns:repeat(4,minmax(0,1fr));gap:20px; }
+  .room-card {overflow:hidden;border-radius:15px;background:#171515;border:1px solid #473b2e;text-align:left;}
+  .room-card button {width:100%;max-width:none;position:relative;display:block;background:#100d0b;aspect-ratio:2/3;overflow:hidden;}
+  .room-card img {width:100%;height:100%;object-fit:contain;border-radius:0;}
+  .room-card .expand {position:absolute;right:9px;bottom:9px;background:#110c08d9;border-radius:6px;padding:7px 10px;color:#ffcb72;font-size:18px;}
+  .room-copy {padding:17px;}
+  .room-copy h3 {margin:0 0 10px;font-size:24px;}
+  .room-copy p {margin:0;font-size:15px;line-height:1.5;}
+  @media(max-width:1000px){.game-details .gallery{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:600px){.demo-feature{grid-template-columns:1fr;gap:18px;}.demo-visual{display:none;}.demo-feature-copy h2{font-size:33px;}.game-details .gallery{gap:11px;}.room-copy{padding:12px;}.room-copy h3{font-size:20px;}.room-copy p{font-size:13px;}}
+</style>
 <script>
   const dialog = document.querySelector("dialog")!;
   document.querySelectorAll<HTMLButtonElement>(".gallery button").forEach(
