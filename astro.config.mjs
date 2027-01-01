@@ -24,7 +24,10 @@ export default defineConfig({
         await writeFile(new URL('_redirects', dir),
           '/train-test ' + legacyTrain + ' 302\n' +
           '/train-test/ ' + legacyTrain + ' 302\n' +
-          '/train-test/index.html ' + legacyTrain + ' 302\n');
+          '/train-test/index.html ' + legacyTrain + ' 302\n' +
+          '/party / 302\n' +
+          '/party/ / 302\n' +
+          '/party/index.html / 302\n');
       },
     },
   }] : [],
