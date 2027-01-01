@@ -1,0 +1,16 @@
+# TTR — One Boulder experiment
+
+**Decision gate: Friday January 8, 2027.** Scrap this experiment if there isn't a playable prototype that feels better than the current mine. Do not change Android production until JBotts explicitly approves a tested release. This browser prototype is standalone (no Android save, live leaderboard, backend, ads, purchases or offline accrual).
+
+## Confirmed concept
+- One persistent giant boulder (never disappears or respawns); stone → coal → copper → iron → gold → emerald → diamond → voidstone using current ore artwork. Each tap pays immediately; starting stone earns $3 in this test.
+- Reuse existing `paintWorker()` humanoid miner art, reduced to tiny scale. Auto-miners gather around the rock, show actual progress through the visual crew, and carry forward across ore upgrades. 100+ workers should be viable. Every worker shares a base rhythm; one global speed upgrade. Prototype prices and rates are provisional, not production balance.
+- Same-page button upgrades: manual pickaxe power, hire miner, shared crew speed, unlock next ore. Simple immediate intent, visible change. No Skyrim-style upgrade constellation in the eventual redesign. Use original TTR sprites and visual tone; not a Cookie Clicker art clone.
+- Keep Crusher, Smelter and MineDown, other existing gameplay as appropriate. Reassemble pipe flow and overhaul upgrade buttons across Mine/Crusher/Smelter only if this test wins.
+
+## Conditional Astra integration
+- Start from latest verified production Build 50 plus any subsequently approved beta change. Separate development branch. Treat prototype code as concept/economy reference only, not a migration implementation.
+- Preserve player currency, inventory, tool/automation upgrades, creator pickaxe and charms, leaderboard standings, prestige, achievements, purchases, offline accrual and existing save export/import. Provide explicit migration mapping that does not reduce previously acquired value. Existing multiple mine unlocks must map fairly; don't assume players accept lost progress.
+- Use the existing 90-minute offline cap as baseline; rebalance only after testing. Prototype pays only while open. No live network calls.
+- Leaderboards: keep MineDown depth board intact/separate; add lifetime and weekly one-boulder ore mining boards; reset weekly competition (not gameplay progress) on a defined boundary; determine fairness, offline eligibility and anti-abuse before launch. Automatic pseudonymous participation when connected, generated fallback name, player-chosen filtered nickname like First Drive, no raw Play ID, no sign-in requirement, continue offline when unreachable. Update privacy/Data Safety/content disclosures as needed; review applicable Play policies and privacy choices before enabling. Counts are score submitters, not precise installs. Astra to make a polished leaderboard UI.
+- Beta test clean installs and upgrades, physical S26 and low-end tablet where possible, compare engagement and scrolling/button legibility. Keep graphics profiles; 100-worker rendering should use batched textures or lightweight equivalent. No forced ads or new gambling mechanics. Explicit owner approval required before Play production.
